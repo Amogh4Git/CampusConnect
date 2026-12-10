@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
   <title>Gallery — Campus Connect by NexDevs</title>
-  <meta name="description" content="Dedicated Gallery archive for Campus Connect event albums by Team NexDevs.">
+  <meta name="description" content="Walk through the 3D Campus Connect photo gallery hallway or browse the full archive grid by Team NexDevs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;500;700&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./hallway.css">
 </head>
-<body>
+<body data-view="gallery">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="navbar">
@@ -32,6 +34,10 @@
       </ul>
 
       <div class="nav-right">
+        <button type="button" class="btn btn-silver cmdk-trigger" id="open-search" aria-haspopup="dialog" aria-controls="cmdk">
+          <span class="cmdk-trigger__text">Search</span>
+          <span class="kbd" aria-hidden="true">&#8984;K</span>
+        </button>
         <div class="auth-slot" id="authSlot">
           <a href="./login.html" class="btn btn-silver nav-login" id="loginBtn">Login</a>
         </div>
@@ -50,33 +56,64 @@
     </div>
   </header>
 
-  
-
   <a href="./upload.html" class="edge-tab" aria-label="Go to student photo upload page">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     <span>UPLOAD</span>
   </a>
 
   <main id="main">
-    <section class="section container placeholder-section">
-      <div class="about-card placeholder-card">
-        <div class="holo-strip" aria-hidden="true"></div>
-        <div class="about-inner">
-          <div class="placeholder-badges">
-            <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // GALLERY</span>
-            <span class="tilt-sticker">UNDER DEVELOPMENT</span>
-          </div>
-          <h1>Full Event Gallery</h1>
-          <p>
-            The standalone Gallery page is currently under development. Full multi-album browsing, year filters, and high-resolution photo reels will live here.
-          </p>
-          <div class="placeholder-actions">
-            <a href="./index.html" class="btn btn-volt">Back to Home</a>
-            <a href="./upload.html" class="btn btn-silver">Upload Your Photos</a>
+    <h1 class="sr-only">Campus Connect — 3D Event Photo Gallery Hallway</h1>
+
+    <!-- ============ C4 · 3D Gallery Hallway ============ -->
+    <section class="viewport" id="viewport" aria-label="3D photo gallery hallway. Scroll or use arrow keys to walk.">
+      <div class="camera" id="camera">
+        <div class="hallway" id="hallway">
+          <div class="plane plane--floor" aria-hidden="true"></div>
+          <div class="plane plane--ceiling" aria-hidden="true"></div>
+          <div class="plane plane--left" aria-hidden="true"></div>
+          <div class="plane plane--right" aria-hidden="true"></div>
+          <div class="lights" id="lights" aria-hidden="true"></div>
+          <!-- C5 photo frames injected here by hallway.js -->
+          <div class="endwall">
+            <span class="endwall__eyebrow">CORRIDOR // END OF EXHIBITION</span>
+            <button type="button" class="endwall__door btn btn-volt" data-action="to-list">
+              Exit &middot; View all photos
+            </button>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ============ C11 · Accessible List View ============ -->
+    <section class="listview" id="listview" aria-label="All photos" hidden>
+      <div class="listview__header">
+        <div>
+          <span class="eyebrow">EXHIBITION ARCHIVE // 12 FRAMES</span>
+          <h2 class="listview__title" tabindex="-1">All photos</h2>
+        </div>
+        <p class="listview__sub">
+          Complete Campus Connect hallway exhibition in grid view — select any frame to inspect in detail.
+        </p>
+      </div>
+      <ul class="listview__grid" id="list-grid"></ul>
+    </section>
+
+    <!-- ============ C6 · Progress Rail + Counter ============ -->
+    <div class="rail" role="progressbar" aria-label="Hallway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="rail__line"></span>
+      <span class="rail__marker" id="rail-marker"></span>
+    </div>
+    <p class="counter" id="counter" aria-live="polite">01 / 12</p>
+
+    <!-- ============ C7 · View Toggle ============ -->
+    <div class="viewtoggle" role="radiogroup" aria-label="View">
+      <span class="viewtoggle__label">View:</span>
+      <button type="button" role="radio" aria-checked="true" data-view="gallery">Gallery</button>
+      <button type="button" role="radio" aria-checked="false" data-view="list">List</button>
+    </div>
+
+    <!-- ============ C8 · First-Visit Hint Chip ============ -->
+    <p class="hint" id="hint" role="status">Scroll to walk &middot; Click a photo to look closer</p>
   </main>
 
   <footer class="footer">
@@ -131,6 +168,34 @@
     <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
   </footer>
 
+  <!-- ============ C9 · Command Panel (⌘K) ============ -->
+  <dialog class="cmdk" id="cmdk" aria-label="Search photos">
+    <form method="dialog" class="cmdk__inner">
+      <label class="sr-only" for="cmdk-input">Search photos by title or location</label>
+      <input id="cmdk-input" class="cmdk__input" type="search" placeholder="Search photos by title, location, or year…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-list">
+      <ul class="cmdk__list" id="cmdk-list" role="listbox"></ul>
+      <p class="cmdk__empty" hidden>No photos match.</p>
+    </form>
+  </dialog>
+
+  <!-- ============ C10 · Hallway Lightbox ============ -->
+  <dialog class="hallway-lightbox" id="hallwayLightbox" aria-labelledby="lb-title">
+    <figure class="hallway-lightbox__figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption class="plaque hallway-lightbox__plaque">
+        <span class="plaque__title" id="lb-title"></span>
+        <span class="plaque__meta" id="lb-meta"></span>
+      </figcaption>
+    </figure>
+    <div class="hallway-lightbox__controls">
+      <button type="button" class="btn btn-silver" data-lb="prev">&larr; Prev</button>
+      <button type="button" class="btn btn-silver" data-lb="next">Next &rarr;</button>
+      <button type="button" class="btn btn-volt" data-lb="close">Close <span class="kbd">Esc</span></button>
+    </div>
+  </dialog>
+
+  <script src="./data/photos.js"></script>
   <script src="./script.js"></script>
+  <script src="./hallway.js"></script>
 </body>
 </html>
