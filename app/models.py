@@ -7,7 +7,8 @@ class User(db.Model):
     __tablename__ = "users"
 
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(80), unique=True, nullable=False, index=True)
+    username = db.Column(db.String(80), nullable=False, index=True)
+    email = db.Column(db.String(100), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
 
     posts = db.relationship("Post", back_populates="uploader", cascade="all, delete-orphan")
@@ -25,7 +26,10 @@ class Post(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     uploader_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     file_name = db.Column(db.String(255), nullable=False)
-
+    caption = db.Column(db.Text, nullable=True)
+    verified=db.Column(db.Boolean)
+    anonymous=db.Column(db.Boolean)
+    
     uploader = db.relationship("User", back_populates="posts")
 
     def __repr__(self):
