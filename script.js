@@ -210,8 +210,56 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-/* ============ Shared Navbar & Mobile Menu ============ */
+/* ============ Shared Navbar, Hover Glider, Click Ripple & Mobile Menu ============ */
 function initNavbar() {
+  const navList = document.querySelector(".nav-links");
+  if (navList) {
+    const links = Array.from(navList.querySelectorAll("a"));
+    const activeLink = navList.querySelector('a[aria-current="page"]') || links[0];
+
+    const glider = document.createElement("span");
+    glider.className = "nav-glider";
+    glider.setAttribute("aria-hidden", "true");
+    navList.prepend(glider);
+
+    function moveGliderTo(target) {
+      if (!target) {
+        glider.classList.remove("is-visible");
+        return;
+      }
+      const listRect = navList.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      if (targetRect.width === 0) return;
+      glider.style.width = `${targetRect.width}px`;
+      glider.style.transform = `translate3d(${targetRect.left - listRect.left}px, 0, 0)`;
+      glider.classList.add("is-visible");
+    }
+
+    if (activeLink) {
+      requestAnimationFrame(() => moveGliderTo(activeLink));
+    }
+
+    links.forEach((link) => {
+      link.addEventListener("mouseenter", () => moveGliderTo(link));
+      link.addEventListener("focus", () => moveGliderTo(link));
+      link.addEventListener("pointerdown", (e) => {
+        const rect = link.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "nav-ripple";
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX ? e.clientX - rect.left : rect.width / 2}px`;
+        ripple.style.top = `${e.clientY ? e.clientY - rect.top : rect.height / 2}px`;
+        link.appendChild(ripple);
+        ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+      });
+    });
+
+    navList.addEventListener("mouseleave", () => moveGliderTo(activeLink));
+    window.addEventListener("resize", () => moveGliderTo(activeLink));
+  }
+
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   if (!menuToggle || !mobileMenu) return;
