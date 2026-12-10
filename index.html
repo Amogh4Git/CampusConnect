@@ -47,17 +47,23 @@
     </div>
   </header>
 
-  <!-- ============ Fest-Style Archive Ticker Ribbon ============ -->
-
-
   <main id="main">
+    <!-- ============ Minimal Editorial Introduction ============ -->
+    <section class="intro-editorial" aria-labelledby="introHeading">
+      <p class="intro-eyebrow">CAMPUS CONNECT</p>
+      <div class="intro-row">
+        <h1 id="introHeading" class="intro-heading">Unified place to view and share memories.</h1>
+      </div>
+      <hr class="intro-divider" aria-hidden="true">
+    </section>
+
     <!-- ============ Expanding Rectangular Category Cards ============ -->
     <section class="works" aria-label="Event categories">
       <div class="works__row" id="works-row">
         <!-- 1. Recent Events -->
         <a class="card" href="./gallery.html?category=all" aria-label="Recent Events, All Divisions, 2026">
           <div class="card__layer card__thumb">
-            <img src="./img/events.png" alt="Recent Events" />
+            <img src="./img/Aakrithi_5.0.heic" alt="Recent Events" />
           </div>
           <div class="card__info">
             <div class="card__glass">
@@ -69,7 +75,7 @@
         <!-- 2. Tech Events -->
         <a class="card" href="./gallery.html?category=technical" aria-label="Tech Events, Hackathons &amp; Robotics, 2026">
           <div class="card__layer card__thumb">
-            <img src="./img/technical.png" alt="Tech Events" />
+            <img src="https://techkriti.org/hackathons/ai-kaushal-art.jpg" alt="Tech Events" />
           </div>
           <div class="card__info">
             <div class="card__glass">
@@ -81,7 +87,7 @@
         <!-- 3. Cultural Events -->
         <a class="card" href="./gallery.html?category=cultural" aria-label="Cultural Events, Fests &amp; Pro-Nite, 2026">
           <div class="card__layer card__thumb">
-            <img src="./img/cultural.png" alt="Cultural Events" />
+            <img src="./img/Infinito_5.0.heic" alt="Cultural Events" />
           </div>
           <div class="card__info">
             <div class="card__glass">
@@ -93,7 +99,7 @@
         <!-- 4. Sports Events -->
         <a class="card" href="./gallery.html?category=sports" aria-label="Sports Events, Athletics &amp; Varsity, 2026">
           <div class="card__layer card__thumb">
-            <img src="./img/sports.png" alt="Sports Events" />
+            <img src="./img/Athlon'26.webp" alt="Sports Events" />
           </div>
           <div class="card__info">
             <div class="card__glass">
@@ -155,21 +161,6 @@
     </div>
     <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
   </footer>
-
-  <!-- ============ Light-Table Lightbox ============ -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCaption">
-    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
-    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
-    <figure class="lb-frame">
-      <div class="lb-topbar">
-        <span class="lb-tag" id="lbTag">ARCHIVE</span>
-        <span class="lb-counter" id="lbCounter">01 / 07</span>
-      </div>
-      <img id="lbImg" src="" alt="">
-      <figcaption id="lbCaption"></figcaption>
-    </figure>
-    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">&rarr;</button>
-  </div>
 
   <!-- ============ Toast Notification ============ -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
