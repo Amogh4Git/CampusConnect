@@ -1,1 +1,6 @@
-flask
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-WTF
+PyMySQL
+python-dotenv
