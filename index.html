@@ -4,25 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Connect - IIIT Lucknow</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
 
   
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Campus Connect home">
+    <a class="brand" href="{{url_for('index')}}" aria-label="Campus Connect home">
       <img src="https://i.postimg.cc/pLQdk62D/online.jpg" alt="Campus Connect logo">
     </a>
 
     <div class="nav-center">
-      <a href="upload.html" class="nav-upload">Upload Your Memory</a>
+      <a href="{{url_for('upload')}}" class="nav-upload">Upload Your Memory</a>
     </div>
 
     <nav class="main-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="events.html">Events</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="about.html">About Us</a>
+      <a href="{{url_for('index')}}" class="active">Home</a>
+      <a href="{{url_for('events')}}">Events</a>
+      <a href="{{url_for('gallery')}}">Gallery</a>
+      <a href="{{url_for('about')}}">About Us</a>
     </nav>
   </header>
 
@@ -38,8 +38,8 @@
           how small, becomes a part of our story.
         </p>
         <div class="hero-buttons">
-          <a href="gallery.html" class="button">View Gallery</a>
-          <a href="events.html" class="button button-secondary">View Events</a>
+          <a href="{{url_for('gallery')}}" class="button">View Gallery</a>
+          <a href="{{url_for('events')}}" class="button button-secondary">View Events</a>
         </div>
       </div>
     </section>
@@ -56,7 +56,7 @@
       <div class="carousel-window">
         <div class="carousel-track" id="carouselTrack">
           <article class="moment-card">
-            <a href="gallery.html" class="card-link">
+            <a href="{{url_for('gallery')}}" class="card-link">
               <img src="https://picsum.photos/600/400?random=11" alt="Campus moment 1">
               <div class="moment-caption">
                 <span>Campus Life</span>
@@ -66,7 +66,7 @@
           </article>
 
           <article class="moment-card">
-            <a href="gallery.html" class="card-link">
+            <a href="{{url_for('gallery')}}" class="card-link">
               <img src="https://picsum.photos/600/400?random=12" alt="Campus moment 2">
               <div class="moment-caption">
                 <span>College Events</span>
@@ -76,7 +76,7 @@
           </article>
 
           <article class="moment-card">
-            <a href="gallery.html" class="card-link">
+            <a href="{{url_for('gallery')}}" class="card-link">
               <img src="https://picsum.photos/600/400?random=13" alt="Campus moment 3">
               <div class="moment-caption">
                 <span>Student Life</span>
@@ -86,7 +86,7 @@
           </article>
 
           <article class="moment-card">
-            <a href="gallery.html" class="card-link">
+            <a href="{{url_for('gallery')}}" class="card-link">
               <img src="https://picsum.photos/600/400?random=14" alt="Campus moment 4">
               <div class="moment-caption">
                 <span>Tech</span>
@@ -96,7 +96,7 @@
           </article>
 
           <article class="moment-card">
-            <a href="gallery.html" class="card-link">
+            <a href="{{url_for('gallery')}}" class="card-link">
               <img src="https://picsum.photos/600/400?random=15" alt="Campus moment 5">
               <div class="moment-caption">
                 <span>Sports</span>
@@ -115,7 +115,7 @@
         Took photos at an event, or wrote something you'd like others to read?
         Send it to us and we will add it to the collection.
       </p>
-      <a href="upload.html" class="button">Upload Your Memory</a>
+      <a href="{{url_for('upload')}}" class="button">Upload Your Memory</a>
     </section>
   </main>
 
