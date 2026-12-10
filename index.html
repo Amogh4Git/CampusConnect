@@ -54,106 +54,69 @@
   <!-- ============ Fest-Style Archive Ticker Ribbon ============ -->
 
 
-  <!-- ============ Floating Upload Page Stub ============ -->
-  <a href="./upload.html" class="edge-tab" aria-label="Go to student photo upload page">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>UPLOAD</span>
-  </a>
-
   <main id="main">
-    <!-- ============ Hero & Cork Board Polaroid Stack ============ -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal" style="--stagger: 0ms">
-          <div class="hero-badges">
-            <span class="tech-pill">
-              <span class="live-led" aria-hidden="true"></span>
-              ARCHIVE // EDITION '26
-            </span>
-            <span class="tilt-sticker">STUDENT-CURATED</span>
-          </div>
-
-          <h1>Every moment of campus life, <mark>captured in one archive.</mark></h1>
-          <p class="hero-lead">
-            Explore high-energy snapshots from cultural fests, varsity track meets, 24-hour hackathons, and late-night campus memories — or pin your own event photos straight to the college scrapbook.
-          </p>
-
-          <div class="hero-actions">
-            <a href="./gallery.html" class="btn btn-volt">
-              Explore Gallery
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="./upload.html" class="btn btn-silver">
-              Upload Your Photos
-            </a>
-          </div>
-
-          <dl class="hero-stats" id="heroStats" aria-label="Archive summary statistics">
-            <!-- Populated cleanly from mock data in script.js -->
-          </dl>
-        </div>
-
-        <div class="cork-board-wrap reveal" style="--stagger: 140ms">
-          <div class="cork-board" aria-label="Pinned campus polaroid snapshots">
-            <div class="board-hud-top" aria-hidden="true">
-              <span class="board-tag">BOARD // 01 · PINNED SNAPS</span>
-              <span class="board-counter" id="polaroidCounter">SNAP 01 / 04</span>
-            </div>
-
-            <div class="polaroids" id="polaroidStack">
-              <!-- Polaroid stack cards rendered from mock data -->
-            </div>
-
-            <div class="board-controls">
-              <button type="button" class="btn-mini" id="shufflePolaroids" aria-label="Bring next polaroid snapshot to front">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                Next Snap
-              </button>
-              <button type="button" class="btn-mini btn-mini-accent" id="inspectFrontPolaroid" aria-label="Open front polaroid in photo viewer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-                Inspect
-              </button>
+    <!-- ============ Expanding Rectangular Category Cards ============ -->
+    <section class="works" aria-label="Event categories">
+      <div class="works__row" id="works-row">
+        <!-- 1. Recent Events (scrolling images reel) -->
+        <a class="card card--recent" href="./gallery.html" aria-label="Recent Events, All Divisions, 2026">
+          <div class="card__layer card__reel" aria-hidden="true">
+            <div class="card__reel-track">
+              <img src="./img/events.png" alt="" />
+              <img src="./img/concert.jpg" alt="" />
+              <img src="./img/hackathon.jpg" alt="" />
+              <img src="./img/cultural.png" alt="" />
+              <img src="./img/sports.png" alt="" />
+              <img src="./img/events.png" alt="" />
+              <img src="./img/concert.jpg" alt="" />
+              <img src="./img/hackathon.jpg" alt="" />
+              <img src="./img/cultural.png" alt="" />
+              <img src="./img/sports.png" alt="" />
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Search & Toggle-Key Filter Toolbar ============ -->
-    <section class="container toolbar-section" aria-label="Search and filter college events">
-      <div class="toolbar reveal" style="--stagger: 90ms">
-        <div class="search-wrap">
-          <label for="search" class="sr-only">Search events by name, category, or year</label>
-          <div class="search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="search" type="search" placeholder="Search events, categories, or year…" autocomplete="off">
-            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search query" hidden>&times;</button>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Recent Events</h3>
+            </div>
           </div>
-        </div>
+        </a>
 
-        <div class="chips" role="group" aria-label="Filter albums by category">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true"><span class="chip-led" aria-hidden="true"></span>All</button>
-          <button class="chip" type="button" data-filter="cultural" aria-pressed="false"><span class="chip-led" aria-hidden="true"></span>Cultural</button>
-          <button class="chip" type="button" data-filter="sports" aria-pressed="false"><span class="chip-led" aria-hidden="true"></span>Sports</button>
-          <button class="chip" type="button" data-filter="technical" aria-pressed="false"><span class="chip-led" aria-hidden="true"></span>Technical</button>
-          <button class="chip" type="button" data-filter="events" aria-pressed="false"><span class="chip-led" aria-hidden="true"></span>Other Events</button>
-        </div>
-      </div>
-    </section>
+        <!-- 2. Tech Events -->
+        <a class="card" href="./gallery.html?category=technical" aria-label="Tech Events, Hackathons &amp; Robotics, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/technical.png" alt="Tech Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Tech Events</h3>
+            </div>
+          </div>
+        </a>
 
-    <!-- ============ Recent Events Gallery ============ -->
-    <section class="section container gallery-section" aria-labelledby="recentEventsHeading">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">LATEST ALBUMS // VERIFIED REELS</span>
-          <h2 id="recentEventsHeading">Recent events</h2>
-        </div>
-        <div class="gallery-head-actions">
-          <span class="result-count" id="resultCount" aria-live="polite"></span>
-          <button type="button" class="link-arrow" id="viewAllLink">Reset &amp; view all &rarr;</button>
-        </div>
+        <!-- 3. Cultural Events -->
+        <a class="card" href="./gallery.html?category=cultural" aria-label="Cultural Events, Fests &amp; Pro-Nite, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/cultural.png" alt="Cultural Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Cultural Events</h3>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Sports Events -->
+        <a class="card" href="./gallery.html?category=sports" aria-label="Sports Events, Athletics &amp; Varsity, 2026">
+          <div class="card__layer card__thumb">
+            <img src="./img/sports.png" alt="Sports Events" />
+          </div>
+          <div class="card__info">
+            <div class="card__glass">
+              <h3 class="card__title">Sports Events</h3>
+            </div>
+          </div>
+        </a>
       </div>
-      <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
     </section>
   </main>
 
