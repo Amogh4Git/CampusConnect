@@ -1,5 +1,5 @@
 # How to Contribute
-### (Open Visual Studio Code, Select your folder, Open integrated terminal { Ctrl + ` } )
+### (Open Visual Studio Code, Select your folder, Open integrated terminal { Ctrl + J } )
 A. Clone this repo (USE THIS COMMAND FOR THE FIRST USE ONLY):  
 `git clone git@github.com:Amogh4Git/CampusConnect.git`
 
