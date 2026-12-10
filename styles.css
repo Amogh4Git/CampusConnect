@@ -2941,36 +2941,6 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) brightness(0.75);
-}
-
-/* Card 1: Recent Events scrolling image reel */
-.card__reel {
-  overflow: hidden;
-}
-
-.card__reel-track {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  animation: card-reel-scroll 22s linear infinite;
-}
-
-.card__reel-track img {
-  height: 210px;
-  width: 100%;
-  flex-shrink: 0;
-  border-radius: 1.15rem;
-  object-fit: cover;
-}
-
-@keyframes card-reel-scroll {
-  0% {
-    transform: translateY(0);
-  }
-  100% {
-    transform: translateY(-50%);
-  }
 }
 
 /* Card title at bottom */
@@ -3126,4 +3096,63 @@ h2 {
 
 .user-menu-id {
   color: #9a9a9a;
+}
+
+/* ============ Events Page Sort Bar ============ */
+.events-page {
+  padding-top: 2rem;
+}
+
+.events-heading {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 0.25rem;
+}
+
+.events-sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sort-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sort-label {
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.sort-select {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #080808;
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sort-select:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }

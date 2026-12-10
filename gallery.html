@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gallery — Campus Connect by NexDevs</title>
-  <meta name="description" content="Dedicated Gallery archive for Campus Connect event albums by Team NexDevs.">
+  <title>Events — Campus Connect by NexDevs</title>
+  <meta name="description" content="Browse all Campus Connect events in tile format, sorted by event type and time.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,9 +25,7 @@
 
       <ul class="nav-links">
         <li><a href="./index.html">Home</a></li>
-        <li><a href="./categories.html">Categories</a></li>
-        <li><a href="./gallery.html" aria-current="page">Gallery</a></li>
-        <li><a href="./highlights.html">Highlights</a></li>
+        <li><a href="./gallery.html" aria-current="page">Events</a></li>
         <li><a href="./about.html">About</a></li>
       </ul>
 
@@ -43,62 +41,46 @@
 
     <div class="mobile-menu" id="mobileMenu" hidden>
       <a href="./index.html">Home</a>
-      <a href="./categories.html">Categories</a>
-      <a href="./gallery.html" aria-current="page">Gallery</a>
-      <a href="./highlights.html">Highlights</a>
+      <a href="./gallery.html" aria-current="page">Events</a>
       <a href="./about.html">About</a>
     </div>
   </header>
 
-  <div class="ticker-bar" aria-hidden="true">
-    <div class="ticker-track">
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-    </div>
-  </div>
-
-  <a href="./upload.html" class="edge-tab" aria-label="Go to student photo upload page">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>UPLOAD</span>
-  </a>
-
   <main id="main">
-    <section class="section container placeholder-section">
-      <div class="about-card placeholder-card">
-        <div class="holo-strip" aria-hidden="true"></div>
-        <div class="about-inner">
-          <div class="placeholder-badges">
-            <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // GALLERY</span>
-            <span class="tilt-sticker">UNDER DEVELOPMENT</span>
-          </div>
-          <h1>Full Event Gallery</h1>
-          <p>
-            The standalone Gallery page is currently under development. Full multi-album browsing, year filters, and high-resolution photo reels will live here.
-          </p>
-          <div class="placeholder-actions">
-            <a href="./index.html" class="btn btn-volt">Back to Home</a>
-            <a href="./upload.html" class="btn btn-silver">Upload Your Photos</a>
-          </div>
+    <section class="section container events-page" aria-labelledby="eventsHeading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">ARCHIVE // ALL DIVISIONS</span>
+          <h1 id="eventsHeading" class="events-heading">Events</h1>
+        </div>
+        <div class="gallery-head-actions">
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
         </div>
       </div>
+
+      <!-- Sort Bar: Event Type & Time -->
+      <div class="toolbar events-sort-bar" aria-label="Sort events">
+        <div class="sort-group">
+          <span class="sort-label">Event Type</span>
+          <div class="chips" role="group" aria-label="Filter events by type">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
+            <button class="chip" type="button" data-filter="technical" aria-pressed="false">Tech</button>
+            <button class="chip" type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
+          </div>
+        </div>
+
+        <div class="sort-group sort-time-group">
+          <label class="sort-label" for="sortTime">Sort by Time</label>
+          <select id="sortTime" class="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Events Tile Grid -->
+      <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
     </section>
   </main>
 
@@ -124,9 +106,7 @@
         <h4>Quick links</h4>
         <ul>
           <li><a href="./index.html">Home</a></li>
-          <li><a href="./categories.html">Categories</a></li>
-          <li><a href="./gallery.html">Gallery</a></li>
-          <li><a href="./highlights.html">Highlights</a></li>
+          <li><a href="./gallery.html">Events</a></li>
           <li><a href="./upload.html">Upload Photos</a></li>
           <li><a href="./about.html">About NexDevs</a></li>
         </ul>
@@ -153,6 +133,23 @@
     </div>
     <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
   </footer>
+
+  <!-- Lightbox Photo Viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCaption">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
+    <figure class="lb-frame">
+      <div class="lb-topbar">
+        <span class="lb-tag" id="lbTag">ARCHIVE</span>
+        <span class="lb-counter" id="lbCounter">01 / 07</span>
+      </div>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">&rarr;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./script.js"></script>
 </body>

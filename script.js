@@ -414,14 +414,16 @@ function initGallery(lightboxCtrl) {
   const searchInput = document.getElementById("search");
   const searchClear = document.getElementById("searchClear");
   const chips = document.querySelectorAll(".chip");
+  const sortTimeSelect = document.getElementById("sortTime");
   const viewAllLink = document.getElementById("viewAllLink");
   const resultCount = document.getElementById("resultCount");
 
-  if (!galleryGrid || !searchInput || !searchClear || !viewAllLink || !resultCount) return null;
+  if (!galleryGrid || !resultCount) return null;
 
   const allowedCategories = new Set(["all", "cultural", "sports", "technical", "events"]);
   const urlCategory = new URLSearchParams(window.location.search).get("category");
   let activeFilter = urlCategory && allowedCategories.has(urlCategory) ? urlCategory : "all";
+  let sortOrder = sortTimeSelect ? sortTimeSelect.value : "newest";
   let visibleAlbums = albums;
 
   chips.forEach((chip) => {
@@ -429,22 +431,28 @@ function initGallery(lightboxCtrl) {
   });
 
   function renderGallery() {
-    const q = searchInput.value.trim().toLowerCase();
-    searchClear.hidden = q.length === 0;
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    if (searchClear) searchClear.hidden = q.length === 0;
 
-    visibleAlbums = albums.filter((a) => {
-      const matchCat = activeFilter === "all" || a.category === activeFilter;
-      const haystack = `${a.title} ${labelFor(a.category)} ${a.date.slice(0, 4)}`.toLowerCase();
-      return matchCat && haystack.includes(q);
-    });
+    visibleAlbums = albums
+      .filter((a) => {
+        const matchCat = activeFilter === "all" || a.category === activeFilter;
+        const haystack = `${a.title} ${labelFor(a.category)} ${a.date.slice(0, 4)}`.toLowerCase();
+        return matchCat && haystack.includes(q);
+      })
+      .sort((a, b) =>
+        sortOrder === "oldest"
+          ? a.date.localeCompare(b.date)
+          : b.date.localeCompare(a.date)
+      );
 
     const scopeLabel = activeFilter === "all" ? "all divisions" : labelFor(activeFilter);
-    resultCount.textContent = `Showing ${visibleAlbums.length} of ${albums.length} albums · ${scopeLabel}`;
+    resultCount.textContent = `Showing ${visibleAlbums.length} of ${albums.length} events · ${scopeLabel}`;
 
     if (!visibleAlbums.length) {
       galleryGrid.innerHTML = `
         <div class="empty">
-          <p>No campus albums match your current search or category filter.</p>
+          <p>No campus events match your current filter.</p>
           <button type="button" class="btn btn-silver" id="emptyResetBtn">Reset filters</button>
         </div>`;
       document.getElementById("emptyResetBtn")?.addEventListener("click", resetFilters);
@@ -484,20 +492,30 @@ function initGallery(lightboxCtrl) {
   }
 
   function resetFilters() {
-    searchInput.value = "";
+    if (searchInput) searchInput.value = "";
+    if (sortTimeSelect) {
+      sortTimeSelect.value = "newest";
+      sortOrder = "newest";
+    }
     setFilter("all");
   }
 
   chips.forEach((chip) =>
     chip.addEventListener("click", () => setFilter(chip.dataset.filter))
   );
-  searchInput.addEventListener("input", renderGallery);
-  searchClear.addEventListener("click", () => {
-    searchInput.value = "";
+  sortTimeSelect?.addEventListener("change", () => {
+    sortOrder = sortTimeSelect.value;
     renderGallery();
-    searchInput.focus();
   });
-  viewAllLink.addEventListener("click", resetFilters);
+  searchInput?.addEventListener("input", renderGallery);
+  searchClear?.addEventListener("click", () => {
+    if (searchInput) {
+      searchInput.value = "";
+      renderGallery();
+      searchInput.focus();
+    }
+  });
+  viewAllLink?.addEventListener("click", resetFilters);
 
   galleryGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-index]");
