@@ -339,7 +339,7 @@ h2 {
 .logo-title {
   font-family: var(--font-head);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
   color: var(--ink);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
 }
@@ -368,8 +368,9 @@ h2 {
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.nav-links a:hover {
-  background: rgba(255, 255, 255, 0.65);
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.72);
   color: var(--indigo);
   box-shadow: var(--inset);
 }
@@ -377,13 +378,38 @@ h2 {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
 }
 
 .nav-cta {
   display: none;
-  padding: 0.62rem 1.15rem;
-  font-size: 0.9rem;
+  padding: 0.62rem 1.1rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.auth-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-login {
+  padding: 0.52rem 0.92rem;
+  font-size: 0.86rem;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+@media (min-width: 920px) {
+  .nav-right {
+    gap: 0.6rem;
+  }
+
+  .nav-login {
+    padding: 0.62rem 1.08rem;
+    font-size: 0.88rem;
+  }
 }
 
 .menu-toggle {
@@ -469,6 +495,11 @@ h2 {
 .mobile-menu a:last-child {
   border-bottom: 0;
   box-shadow: none;
+}
+
+.mobile-menu a[aria-current="page"] {
+  color: var(--indigo);
+  background: rgba(255, 255, 255, 0.6);
 }
 
 @media (min-width: 920px) {
@@ -1241,8 +1272,13 @@ h2 {
 }
 
 /* ============ Event Gallery (Stitched Album Cards) ============ */
+.toolbar-section {
+  padding-top: 0.25rem;
+}
+
 .gallery-section {
-  padding-top: 0.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4.75rem;
 }
 
 .gallery-head-actions {
@@ -2197,6 +2233,41 @@ h2 {
   box-shadow: var(--inset);
 }
 
+/* ============ Separate Subpage Placeholder Shell ============ */
+.placeholder-section {
+  padding-block: 4.5rem 5.5rem;
+}
+
+.placeholder-card {
+  max-width: 740px;
+  margin-inline: auto;
+}
+
+.placeholder-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.placeholder-card h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-shadow: 0 1.5px 0 #ffffff;
+}
+
+.placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
 /* ============ Brushed-Aluminium Footer ============ */
 .footer {
   background: var(--aluminium);
@@ -2423,6 +2494,263 @@ h2 {
   transform: translate(-50%, 0);
   opacity: 1;
   visibility: visible;
+}
+
+/* ============ Top-Right User Logo, Dropdown & Login Modal ============ */
+.user-logo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.24rem;
+  border-radius: 999px;
+  border: 1px solid #aeb8ca;
+  background: linear-gradient(180deg, #ffffff 0%, #dde3ed 100%);
+  cursor: pointer;
+  box-shadow: var(--raised);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.user-logo-btn:hover {
+  filter: brightness(1.03);
+}
+
+.user-logo-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--inset);
+}
+
+.user-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #4b57ff 0%, var(--indigo-deep) 72%, #131858 100%);
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  border: 1px solid #161d73;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.user-online-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--volt);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 6px var(--volt-deep);
+}
+
+.user-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 80;
+  width: min(255px, 86vw);
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f8 100%);
+  border: 1px solid #b5bfd1;
+  box-shadow: var(--raised-lg);
+}
+
+.user-menu[hidden] {
+  display: none;
+}
+
+.user-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #ced6e4;
+}
+
+.user-menu-meta {
+  min-width: 0;
+}
+
+.user-menu-name {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-menu-id {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.user-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.user-menu-link,
+.user-logout-btn {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-family: var(--font-head);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.user-menu-link {
+  background: linear-gradient(180deg, #ffffff, #e6ebf4);
+  border: 1px solid #bec7d8;
+  color: var(--ink);
+  box-shadow: var(--raised);
+}
+
+.user-logout-btn {
+  background: linear-gradient(180deg, #ff7048, var(--coral-deep));
+  border: 1px solid #a82806;
+  color: #ffffff;
+  box-shadow: var(--raised);
+}
+
+.user-logout-btn:active,
+.user-menu-link:active {
+  box-shadow: var(--inset);
+}
+
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(235, 240, 248, 0.88);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.auth-modal.open {
+  display: flex;
+}
+
+.auth-card {
+  position: relative;
+  width: min(440px, 100%);
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4fa 100%);
+  border: 1px solid #b9c3d4;
+  box-shadow: var(--raised-lg);
+}
+
+.auth-card-body {
+  padding: 1.5rem 1.4rem 1.55rem;
+}
+
+.auth-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.auth-card-head h2 {
+  font-size: 1.55rem;
+  margin-top: 0.25rem;
+}
+
+.auth-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #b5bfd1;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #dde3ec 72%);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--raised);
+  flex-shrink: 0;
+}
+
+.auth-close:active {
+  box-shadow: var(--inset);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.auth-actions .btn {
+  flex: 1 1 150px;
+}
+
+.nav-login[aria-current="page"] {
+  border-color: var(--indigo);
+  color: var(--indigo);
+  box-shadow: var(--inset);
+}
+
+.login-page-card {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.login-page-head {
+  margin-bottom: 1.25rem;
+}
+
+.login-page-head h1 {
+  font-size: clamp(1.85rem, 4vw, 2.35rem);
+  font-weight: 800;
+  margin-top: 0.75rem;
+  color: var(--ink);
+  text-shadow: 0 1px 0 #ffffff;
+}
+
+.login-page-desc {
+  margin-top: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--muted-text);
+}
+
+.login-signed-in[hidden] {
+  display: none;
+}
+
+.login-status-text {
+  margin-bottom: 1.1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #eff3fa;
+  border: 1px solid #c3ccdc;
+  color: var(--ink-soft);
+  box-shadow: var(--inset);
 }
 
 /* ============ Single Cohesive Staggered Entrance Animation ============ */

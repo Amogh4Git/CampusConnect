@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Campus Connect — Mock Data & Interactive Scrapbook Logic
+   Campus Connect — Mock Data & Modular Multi-Page Interactive Logic
    Pure Vanilla JS · Zero Dependencies · Team NexDevs
    ========================================================================== */
 
@@ -210,781 +210,504 @@ function escapeHtml(value) {
   }[ch]));
 }
 
-/* ============ Navbar & Mobile Menu ============ */
-const menuToggle = document.getElementById("menuToggle");
-const mobileMenu = document.getElementById("mobileMenu");
+/* ============ Shared Navbar & Mobile Menu ============ */
+function initNavbar() {
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (!menuToggle || !mobileMenu) return;
 
-function setMenuOpen(open) {
-  mobileMenu.hidden = !open;
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-}
-
-menuToggle.addEventListener("click", () => {
-  setMenuOpen(mobileMenu.hidden);
-});
-
-mobileMenu.querySelectorAll("a").forEach((link) =>
-  link.addEventListener("click", () => setMenuOpen(false))
-);
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !mobileMenu.hidden) {
-    setMenuOpen(false);
-    menuToggle.focus();
+  function setMenuOpen(open) {
+    mobileMenu.hidden = !open;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
   }
-});
 
-/* ============ Hero Stats & Cork Board Polaroid Stack ============ */
-const heroStats = document.getElementById("heroStats");
-const totalPhotos = categories.reduce((sum, cat) => sum + cat.count, 0);
-heroStats.innerHTML = `
-  <div class="stat-plate">
-    <dt>Archived Photos</dt>
-    <dd>${totalPhotos.toLocaleString("en-IN")}+</dd>
-  </div>
-  <div class="stat-plate">
-    <dt>Event Divisions</dt>
-    <dd>${padTwo(categories.length)}</dd>
-  </div>
-  <div class="stat-plate">
-    <dt>Live Albums</dt>
-    <dd>${padTwo(albums.length)}</dd>
-  </div>
-`;
-
-const polaroidStack = document.getElementById("polaroidStack");
-const polaroidCounter = document.getElementById("polaroidCounter");
-const shuffleBtn = document.getElementById("shufflePolaroids");
-const inspectBtn = document.getElementById("inspectFrontPolaroid");
-let frontPolaroidIndex = 0;
-
-function renderPolaroidStack() {
-  polaroidStack.innerHTML = heroPolaroids
-    .map(
-      (p, i) => `
-      <figure class="polaroid" data-index="${i}" data-pin="${p.pin}">
-        <button type="button" class="polaroid-btn" aria-label="View polaroid: ${escapeHtml(p.caption)} (${escapeHtml(p.tag)})">
-          <img src="${p.img}" alt="${escapeHtml(p.alt)}">
-        </button>
-        <figcaption>
-          <span>${escapeHtml(p.caption)}</span>
-          <span class="polaroid-tag">${escapeHtml(p.tag)}</span>
-        </figcaption>
-      </figure>`
-    )
-    .join("");
-  updatePolaroidPositions();
-}
-
-function updatePolaroidPositions() {
-  const cards = polaroidStack.querySelectorAll(".polaroid");
-  const count = cards.length;
-  cards.forEach((card, i) => {
-    const pos = (i - frontPolaroidIndex + count) % count;
-    card.classList.remove("pos-0", "pos-1", "pos-2", "pos-3");
-    card.classList.add(`pos-${pos}`);
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(mobileMenu.hidden);
   });
-  polaroidCounter.textContent = `SNAP ${padTwo(frontPolaroidIndex + 1)} / ${padTwo(count)}`;
-}
 
-function cyclePolaroid(step = 1) {
-  frontPolaroidIndex = (frontPolaroidIndex + step + heroPolaroids.length) % heroPolaroids.length;
-  updatePolaroidPositions();
-}
-
-polaroidStack.addEventListener("click", (e) => {
-  const card = e.target.closest(".polaroid");
-  if (!card) return;
-  const idx = Number(card.dataset.index);
-  if (idx === frontPolaroidIndex) {
-    openLightboxWith(
-      heroPolaroids.map((p) => ({
-        title: p.caption,
-        category: p.category,
-        date: p.date,
-        img: p.img,
-        alt: p.alt,
-      })),
-      idx
-    );
-  } else {
-    frontPolaroidIndex = idx;
-    updatePolaroidPositions();
-  }
-});
-
-shuffleBtn.addEventListener("click", () => cyclePolaroid(1));
-inspectBtn.addEventListener("click", () => {
-  openLightboxWith(
-    heroPolaroids.map((p) => ({
-      title: p.caption,
-      category: p.category,
-      date: p.date,
-      img: p.img,
-      alt: p.alt,
-    })),
-    frontPolaroidIndex
+  mobileMenu.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setMenuOpen(false))
   );
-});
 
-renderPolaroidStack();
-
-/* ============ Category Grid ============ */
-const categoryGrid = document.getElementById("categoryGrid");
-categoryGrid.innerHTML = categories
-  .map(
-    (c, i) => `
-    <a href="#gallery" class="category-card reveal" style="--stagger:${i * 85}ms" data-category="${c.id}">
-      <span class="category-tab">SECTOR // ${c.sector}</span>
-      <span class="category-ticks" aria-hidden="true"></span>
-      <img src="${c.img}" alt="${escapeHtml(c.alt)}" loading="lazy">
-      <div class="category-body">
-        <h3>${escapeHtml(c.name)}</h3>
-        <p>${escapeHtml(c.desc)}</p>
-        <div class="category-foot">
-          <span class="count">${c.count} photos</span>
-          <span class="cat-go" aria-hidden="true">Browse &rarr;</span>
-        </div>
-      </div>
-    </a>`
-  )
-  .join("");
-
-categoryGrid.addEventListener("click", (e) => {
-  const card = e.target.closest("[data-category]");
-  if (!card) return;
-  setFilter(card.dataset.category);
-});
-
-/* ============ Search + Toggle-Key Filter + Stitched Gallery ============ */
-const galleryGrid = document.getElementById("galleryGrid");
-const searchInput = document.getElementById("search");
-const searchClear = document.getElementById("searchClear");
-const chips = document.querySelectorAll(".chip");
-const viewAllLink = document.getElementById("viewAllLink");
-const resultCount = document.getElementById("resultCount");
-
-let activeFilter = "all";
-let visibleAlbums = albums;
-
-function renderGallery() {
-  const q = searchInput.value.trim().toLowerCase();
-  searchClear.hidden = q.length === 0;
-
-  visibleAlbums = albums.filter((a) => {
-    const matchCat = activeFilter === "all" || a.category === activeFilter;
-    const haystack = `${a.title} ${labelFor(a.category)} ${a.date.slice(0, 4)}`.toLowerCase();
-    return matchCat && haystack.includes(q);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileMenu.hidden) {
+      setMenuOpen(false);
+      menuToggle.focus();
+    }
   });
-
-  const scopeLabel = activeFilter === "all" ? "all divisions" : labelFor(activeFilter);
-  resultCount.textContent = `Showing ${visibleAlbums.length} of ${albums.length} albums · ${scopeLabel}`;
-
-  if (!visibleAlbums.length) {
-    galleryGrid.innerHTML = `
-      <div class="empty">
-        <p>No campus albums match your current search or category filter.</p>
-        <button type="button" class="btn btn-silver" id="emptyResetBtn">Reset filters</button>
-      </div>`;
-    document.getElementById("emptyResetBtn").addEventListener("click", resetFilters);
-    return;
-  }
-
-  galleryGrid.innerHTML = visibleAlbums
-    .map(
-      (a, i) => `
-      <article class="album">
-        <button type="button" class="album-thumb-btn" data-index="${i}" aria-label="Open ${escapeHtml(a.title)} in photo viewer">
-          <img src="${a.img}" alt="${escapeHtml(a.alt || a.title)}" loading="lazy">
-          <span class="album-open-pill" aria-hidden="true">INSPECT &nearr;</span>
-        </button>
-        <div class="album-body">
-          <div class="album-meta">
-            <span class="tag tag-${a.category}">${escapeHtml(labelFor(a.category))}</span>
-            <time datetime="${a.date}">${formatDate(a.date)}</time>
-          </div>
-          <h3>${escapeHtml(a.title)}</h3>
-          <div class="album-foot">
-            <span>${a.photos} photos</span>
-            <span>Archive ID #CC-${padTwo(i + 1)}</span>
-          </div>
-        </div>
-      </article>`
-    )
-    .join("");
 }
-
-function setFilter(id) {
-  activeFilter = id;
-  chips.forEach((chip) => {
-    chip.setAttribute("aria-pressed", String(chip.dataset.filter === id));
-  });
-  renderGallery();
-}
-
-function resetFilters() {
-  searchInput.value = "";
-  setFilter("all");
-}
-
-chips.forEach((chip) =>
-  chip.addEventListener("click", () => setFilter(chip.dataset.filter))
-);
-searchInput.addEventListener("input", renderGallery);
-searchClear.addEventListener("click", () => {
-  searchInput.value = "";
-  renderGallery();
-  searchInput.focus();
-});
-viewAllLink.addEventListener("click", resetFilters);
-
-document.querySelectorAll("[data-filter-jump]").forEach((link) => {
-  link.addEventListener("click", () => {
-    setFilter(link.dataset.filterJump);
-  });
-});
-
-renderGallery();
 
 /* ============ Light-Table Lightbox ============ */
-const lightbox = document.getElementById("lightbox");
-const lbImg = document.getElementById("lbImg");
-const lbCaption = document.getElementById("lbCaption");
-const lbTag = document.getElementById("lbTag");
-const lbCounter = document.getElementById("lbCounter");
-const lbButtons = [
-  document.getElementById("lbClose"),
-  document.getElementById("lbPrev"),
-  document.getElementById("lbNext"),
-];
+function createLightboxController() {
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCaption = document.getElementById("lbCaption");
+  const lbTag = document.getElementById("lbTag");
+  const lbCounter = document.getElementById("lbCounter");
+  const lbClose = document.getElementById("lbClose");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
 
-let lbItems = [];
-let lbIndex = 0;
-let lastFocus = null;
-
-function showLightbox(i) {
-  if (!lbItems.length) return;
-  lbIndex = (i + lbItems.length) % lbItems.length;
-  const item = lbItems[lbIndex];
-  lbImg.src = item.img;
-  lbImg.alt = item.alt || item.title;
-  lbTag.textContent = labelFor(item.category);
-  lbCounter.textContent = `${padTwo(lbIndex + 1)} / ${padTwo(lbItems.length)}`;
-  lbCaption.textContent = item.date ? `${item.title} · ${formatDate(item.date)}` : item.title;
-}
-
-function openLightboxWith(items, index) {
-  if (!items.length) return;
-  lbItems = items;
-  lastFocus = document.activeElement;
-  showLightbox(index);
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  lbButtons[0].focus();
-}
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-  lastFocus?.focus();
-}
-
-galleryGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-index]");
-  if (!btn) return;
-  openLightboxWith(visibleAlbums, Number(btn.dataset.index));
-});
-
-document.getElementById("lbClose").addEventListener("click", closeLightbox);
-document.getElementById("lbPrev").addEventListener("click", () => showLightbox(lbIndex - 1));
-document.getElementById("lbNext").addEventListener("click", () => showLightbox(lbIndex + 1));
-
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
-  if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
-  if (e.key === "Tab") {
-    const first = lbButtons[0];
-    const last = lbButtons[lbButtons.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
+  if (!lightbox || !lbImg || !lbCaption || !lbTag || !lbCounter || !lbClose || !lbPrev || !lbNext) {
+    return { openWith: () => {} };
   }
-});
 
-/* ============ Highlights Wooden Shelf Carousel ============ */
-const carousel = document.getElementById("carousel");
-const carouselDots = document.getElementById("carouselDots");
+  const lbButtons = [lbClose, lbPrev, lbNext];
+  let lbItems = [];
+  let lbIndex = 0;
+  let lastFocus = null;
 
-carousel.innerHTML = highlights
-  .map(
-    (h, i) => `
-    <figure>
-      <button type="button" class="carousel-btn" data-highlight="${i}" aria-label="Open highlight: ${escapeHtml(h.caption)}">
-        <img src="${h.img}" alt="${escapeHtml(h.alt)}" loading="lazy">
-      </button>
-      <figcaption>
-        <span>${escapeHtml(h.caption)}</span>
-        <span class="carousel-tag">${escapeHtml(labelFor(h.category))}</span>
-      </figcaption>
-    </figure>`
-  )
-  .join("");
+  function showLightbox(i) {
+    if (!lbItems.length) return;
+    lbIndex = (i + lbItems.length) % lbItems.length;
+    const item = lbItems[lbIndex];
+    lbImg.src = item.img;
+    lbImg.alt = item.alt || item.title;
+    lbTag.textContent = labelFor(item.category);
+    lbCounter.textContent = `${padTwo(lbIndex + 1)} / ${padTwo(lbItems.length)}`;
+    lbCaption.textContent = item.date ? `${item.title} · ${formatDate(item.date)}` : item.title;
+  }
 
-carouselDots.innerHTML = highlights
-  .map(
-    (h, i) =>
-      `<button type="button" class="carousel-dot" data-slide="${i}" aria-label="Jump to highlight ${i + 1}: ${escapeHtml(h.caption)}" aria-current="${i === 0 ? "true" : "false"}"></button>`
-  )
-  .join("");
+  function openWith(items, index) {
+    if (!items.length) return;
+    lbItems = items;
+    lastFocus = document.activeElement;
+    showLightbox(index);
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lbButtons[0].focus();
+  }
 
-const dotButtons = carouselDots.querySelectorAll(".carousel-dot");
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    lastFocus?.focus();
+  }
 
-function scrollCarousel(dir) {
-  carousel.scrollBy({
-    left: dir * carousel.clientWidth * 0.78,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => showLightbox(lbIndex - 1));
+  lbNext.addEventListener("click", () => showLightbox(lbIndex + 1));
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
   });
-}
 
-function updateActiveDot() {
-  const figures = carousel.querySelectorAll("figure");
-  if (!figures.length) return;
-  const scrollLeft = carousel.scrollLeft;
-  let closestIdx = 0;
-  let minDiff = Infinity;
-  figures.forEach((fig, idx) => {
-    const diff = Math.abs(fig.offsetLeft - scrollLeft);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closestIdx = idx;
-    }
-  });
-  dotButtons.forEach((dot, idx) => {
-    dot.setAttribute("aria-current", String(idx === closestIdx));
-  });
-}
-
-document.getElementById("carPrev").addEventListener("click", () => scrollCarousel(-1));
-document.getElementById("carNext").addEventListener("click", () => scrollCarousel(1));
-
-carousel.addEventListener("scroll", updateActiveDot, { passive: true });
-carousel.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") {
-    e.preventDefault();
-    scrollCarousel(-1);
-  } else if (e.key === "ArrowRight") {
-    e.preventDefault();
-    scrollCarousel(1);
-  }
-});
-
-carousel.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-highlight]");
-  if (!btn) return;
-  openLightboxWith(
-    highlights.map((h) => ({
-      title: h.caption,
-      category: h.category,
-      date: h.date,
-      img: h.img,
-      alt: h.alt,
-    })),
-    Number(btn.dataset.highlight)
-  );
-});
-
-carouselDots.addEventListener("click", (e) => {
-  const dot = e.target.closest("[data-slide]");
-  if (!dot) return;
-  const targetFig = carousel.querySelectorAll("figure")[Number(dot.dataset.slide)];
-  if (!targetFig) return;
-  carousel.scrollTo({
-    left: targetFig.offsetLeft,
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-  });
-});
-
-/* ============ Student Upload Form (Clipboard Drag & Drop + Validation) ============ */
-const dropzone = document.getElementById("dropzone");
-const fileInput = document.getElementById("fileInput");
-const previews = document.getElementById("previews");
-const form = document.getElementById("uploadForm");
-const fileError = document.getElementById("fileError");
-const captionInput = document.getElementById("caption");
-const captionCount = document.getElementById("captionCount");
-
-const MAX_FILES = 10;
-const MAX_SIZE = 5 * 1024 * 1024;
-let files = [];
-
-const dateField = document.getElementById("dateField");
-const dateInput = document.getElementById("date");
-const dateToggle = document.getElementById("dateToggle");
-const datePopover = document.getElementById("datePopover");
-const dpTitle = document.getElementById("dpTitle");
-const dpDays = document.getElementById("dpDays");
-const dpPrev = document.getElementById("dpPrev");
-const dpNext = document.getElementById("dpNext");
-const dpToday = document.getElementById("dpToday");
-const dpClear = document.getElementById("dpClear");
-
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-
-const today = new Date();
-let dpViewYear = today.getFullYear();
-let dpViewMonth = today.getMonth();
-let selectedDate = null;
-
-function formatDateInput(dateObj) {
-  return `${padTwo(dateObj.getDate())}/${padTwo(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}`;
-}
-
-function parseUserDate(raw) {
-  const value = raw.trim();
-  if (!value) return null;
-
-  let year, month, day;
-  let match = /^(\d{2})[\/-](\d{2})[\/-](\d{4})$/.exec(value);
-  if (match) {
-    day = Number(match[1]);
-    month = Number(match[2]);
-    year = Number(match[3]);
-  } else {
-    match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
-    if (!match) return null;
-    year = Number(match[1]);
-    month = Number(match[2]);
-    day = Number(match[3]);
-  }
-
-  if (month < 1 || month > 12 || year < 1950 || year > 2100) return null;
-  const candidate = new Date(year, month - 1, day);
-  if (
-    candidate.getFullYear() !== year ||
-    candidate.getMonth() !== month - 1 ||
-    candidate.getDate() !== day
-  ) {
-    return null;
-  }
-  return candidate;
-}
-
-function isSameDay(a, b) {
-  return Boolean(
-    a && b &&
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
-function renderDateCalendar() {
-  dpTitle.textContent = `${MONTHS[dpViewMonth]} ${dpViewYear}`;
-  const firstDayOfMonth = new Date(dpViewYear, dpViewMonth, 1).getDay();
-  const daysInMonth = new Date(dpViewYear, dpViewMonth + 1, 0).getDate();
-  const prevMonthDays = new Date(dpViewYear, dpViewMonth, 0).getDate();
-
-  const cells = [];
-  for (let i = firstDayOfMonth - 1; i >= 0; i--) {
-    const dayNum = prevMonthDays - i;
-    const cellDate = new Date(dpViewYear, dpViewMonth - 1, dayNum);
-    cells.push({ dayNum, cellDate, outside: true });
-  }
-  for (let d = 1; d <= daysInMonth; d++) {
-    const cellDate = new Date(dpViewYear, dpViewMonth, d);
-    cells.push({ dayNum: d, cellDate, outside: false });
-  }
-  const trailing = (7 - (cells.length % 7)) % 7;
-  for (let t = 1; t <= trailing; t++) {
-    const cellDate = new Date(dpViewYear, dpViewMonth + 1, t);
-    cells.push({ dayNum: t, cellDate, outside: true });
-  }
-
-  dpDays.innerHTML = cells
-    .map(({ dayNum, cellDate, outside }) => {
-      const classes = ["dp-day"];
-      if (outside) classes.push("is-outside");
-      if (isSameDay(cellDate, today)) classes.push("is-today");
-      if (isSameDay(cellDate, selectedDate)) classes.push("is-selected");
-      const iso = `${cellDate.getFullYear()}-${padTwo(cellDate.getMonth() + 1)}-${padTwo(cellDate.getDate())}`;
-      return `<button type="button" class="${classes.join(" ")}" data-date="${iso}" aria-label="${formatDate(iso)}">${dayNum}</button>`;
-    })
-    .join("");
-}
-
-function setDatePopoverOpen(open) {
-  datePopover.hidden = !open;
-  dateInput.setAttribute("aria-expanded", String(open));
-  dateToggle.setAttribute("aria-expanded", String(open));
-  if (open) {
-    const parsed = parseUserDate(dateInput.value);
-    if (parsed) {
-      selectedDate = parsed;
-      dpViewYear = parsed.getFullYear();
-      dpViewMonth = parsed.getMonth();
-    }
-    renderDateCalendar();
-  }
-}
-
-dateInput.addEventListener("click", () => setDatePopoverOpen(true));
-dateToggle.addEventListener("click", () => setDatePopoverOpen(datePopover.hidden));
-
-dpPrev.addEventListener("click", () => {
-  dpViewMonth -= 1;
-  if (dpViewMonth < 0) {
-    dpViewMonth = 11;
-    dpViewYear -= 1;
-  }
-  renderDateCalendar();
-});
-
-dpNext.addEventListener("click", () => {
-  dpViewMonth += 1;
-  if (dpViewMonth > 11) {
-    dpViewMonth = 0;
-    dpViewYear += 1;
-  }
-  renderDateCalendar();
-});
-
-dpDays.addEventListener("click", (e) => {
-  const dayBtn = e.target.closest("[data-date]");
-  if (!dayBtn) return;
-  const picked = parseUserDate(dayBtn.dataset.date);
-  if (!picked) return;
-  selectedDate = picked;
-  dateInput.value = formatDateInput(picked);
-  validateSingleField(requiredFields.find((f) => f.el === dateInput));
-  setDatePopoverOpen(false);
-  dateInput.focus();
-});
-
-dpToday.addEventListener("click", () => {
-  selectedDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  dpViewYear = selectedDate.getFullYear();
-  dpViewMonth = selectedDate.getMonth();
-  dateInput.value = formatDateInput(selectedDate);
-  validateSingleField(requiredFields.find((f) => f.el === dateInput));
-  setDatePopoverOpen(false);
-  dateInput.focus();
-});
-
-dpClear.addEventListener("click", () => {
-  selectedDate = null;
-  dateInput.value = "";
-  renderDateCalendar();
-  dateInput.focus();
-});
-
-document.addEventListener("click", (e) => {
-  if (!datePopover.hidden && !dateField.contains(e.target)) {
-    setDatePopoverOpen(false);
-  }
-});
-
-dateField.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !datePopover.hidden) {
-    e.stopPropagation();
-    setDatePopoverOpen(false);
-    dateToggle.focus();
-  }
-});
-
-const requiredFields = [
-  { el: document.getElementById("name"), err: document.getElementById("nameError"), msg: "Please enter your name." },
-  { el: document.getElementById("roll"), err: document.getElementById("rollError"), msg: "Please enter your roll number." },
-  { el: document.getElementById("event"), err: document.getElementById("eventError"), msg: "Please enter the event name." },
-  { el: document.getElementById("category"), err: document.getElementById("categoryError"), msg: "Please select an event category." },
-  {
-    el: dateInput,
-    err: document.getElementById("dateError"),
-    msg: "Please pick or enter a valid date (DD/MM/YYYY).",
-    validate: (val) => Boolean(parseUserDate(val)),
-  },
-];
-
-function validateSingleField(field) {
-  const val = field.el.value.trim();
-  const valid = field.validate ? field.validate(val) : Boolean(val);
-  field.el.classList.toggle("is-invalid", !valid);
-  field.el.setAttribute("aria-invalid", String(!valid));
-  field.err.textContent = valid ? "" : field.msg;
-  return valid;
-}
-
-requiredFields.forEach((field) => {
-  const eventType = field.el.tagName === "SELECT" ? "change" : "input";
-  field.el.addEventListener(eventType, () => {
-    if (field.el === dateInput) {
-      const parsed = parseUserDate(dateInput.value);
-      if (parsed) {
-        selectedDate = parsed;
-        dpViewYear = parsed.getFullYear();
-        dpViewMonth = parsed.getMonth();
-        if (!datePopover.hidden) renderDateCalendar();
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+    if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+    if (e.key === "Tab") {
+      const first = lbButtons[0];
+      const last = lbButtons[lbButtons.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     }
-    if (field.el.classList.contains("is-invalid")) {
-      validateSingleField(field);
-    }
   });
-});
 
-captionInput.addEventListener("input", () => {
-  captionCount.textContent = `${captionInput.value.length} / 200`;
-});
-
-function addFiles(list) {
-  fileError.textContent = "";
-  for (const f of list) {
-    if (!f.type.startsWith("image/")) {
-      fileError.textContent = `"${f.name}" is not a supported image file.`;
-      continue;
-    }
-    if (f.size > MAX_SIZE) {
-      fileError.textContent = `"${f.name}" exceeds the 5 MB file size limit.`;
-      continue;
-    }
-    if (files.length >= MAX_FILES) {
-      fileError.textContent = `Maximum ${MAX_FILES} photos allowed per submission.`;
-      break;
-    }
-    const alreadyAdded = files.some((item) => item.file.name === f.name && item.file.size === f.size);
-    if (!alreadyAdded) {
-      files.push({ file: f, url: URL.createObjectURL(f) });
-    }
-  }
-  renderPreviews();
+  return { openWith };
 }
 
-function renderPreviews() {
-  previews.innerHTML = files
-    .map(
-      (f, i) => `
-      <div class="preview">
-        <img src="${f.url}" alt="Preview of ${escapeHtml(f.file.name)}">
-        <button type="button" data-remove="${i}" aria-label="Remove ${escapeHtml(f.file.name)}">&times;</button>
-      </div>`
-    )
-    .join("");
+/* ============ Hero Stats & Cork Board Polaroid Stack ============ */
+function initHero(lightboxCtrl) {
+  const heroStats = document.getElementById("heroStats");
+  if (heroStats) {
+    const totalPhotos = categories.reduce((sum, cat) => sum + cat.count, 0);
+    heroStats.innerHTML = `
+      <div class="stat-plate">
+        <dt>Archived Photos</dt>
+        <dd>${totalPhotos.toLocaleString("en-IN")}+</dd>
+      </div>
+      <div class="stat-plate">
+        <dt>Event Divisions</dt>
+        <dd>${padTwo(categories.length)}</dd>
+      </div>
+      <div class="stat-plate">
+        <dt>Live Albums</dt>
+        <dd>${padTwo(albums.length)}</dd>
+      </div>
+    `;
+  }
+
+  const polaroidStack = document.getElementById("polaroidStack");
+  const polaroidCounter = document.getElementById("polaroidCounter");
+  const shuffleBtn = document.getElementById("shufflePolaroids");
+  const inspectBtn = document.getElementById("inspectFrontPolaroid");
+
+  if (!polaroidStack || !polaroidCounter || !shuffleBtn || !inspectBtn) return;
+
+  let frontPolaroidIndex = 0;
+
+  function updatePolaroidPositions() {
+    const cards = polaroidStack.querySelectorAll(".polaroid");
+    const count = cards.length;
+    cards.forEach((card, i) => {
+      const pos = (i - frontPolaroidIndex + count) % count;
+      card.classList.remove("pos-0", "pos-1", "pos-2", "pos-3");
+      card.classList.add(`pos-${pos}`);
+    });
+    polaroidCounter.textContent = `SNAP ${padTwo(frontPolaroidIndex + 1)} / ${padTwo(count)}`;
+  }
+
+  function renderPolaroidStack() {
+    polaroidStack.innerHTML = heroPolaroids
+      .map(
+        (p, i) => `
+        <figure class="polaroid" data-index="${i}" data-pin="${p.pin}">
+          <button type="button" class="polaroid-btn" aria-label="View polaroid: ${escapeHtml(p.caption)} (${escapeHtml(p.tag)})">
+            <img src="${p.img}" alt="${escapeHtml(p.alt)}">
+          </button>
+          <figcaption>
+            <span>${escapeHtml(p.caption)}</span>
+            <span class="polaroid-tag">${escapeHtml(p.tag)}</span>
+          </figcaption>
+        </figure>`
+      )
+      .join("");
+    updatePolaroidPositions();
+  }
+
+  function cyclePolaroid(step = 1) {
+    frontPolaroidIndex = (frontPolaroidIndex + step + heroPolaroids.length) % heroPolaroids.length;
+    updatePolaroidPositions();
+  }
+
+  const polaroidLightboxItems = heroPolaroids.map((p) => ({
+    title: p.caption,
+    category: p.category,
+    date: p.date,
+    img: p.img,
+    alt: p.alt,
+  }));
+
+  polaroidStack.addEventListener("click", (e) => {
+    const card = e.target.closest(".polaroid");
+    if (!card) return;
+    const idx = Number(card.dataset.index);
+    if (idx === frontPolaroidIndex) {
+      lightboxCtrl.openWith(polaroidLightboxItems, idx);
+    } else {
+      frontPolaroidIndex = idx;
+      updatePolaroidPositions();
+    }
+  });
+
+  shuffleBtn.addEventListener("click", () => cyclePolaroid(1));
+  inspectBtn.addEventListener("click", () => {
+    lightboxCtrl.openWith(polaroidLightboxItems, frontPolaroidIndex);
+  });
+
+  renderPolaroidStack();
 }
 
-previews.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-remove]");
-  if (!btn) return;
-  const [removed] = files.splice(Number(btn.dataset.remove), 1);
-  URL.revokeObjectURL(removed.url);
-  fileError.textContent = "";
-  renderPreviews();
-});
+/* ============ Search + Toggle-Key Filter + Recent Events Gallery ============ */
+function initGallery(lightboxCtrl) {
+  const galleryGrid = document.getElementById("galleryGrid");
+  const searchInput = document.getElementById("search");
+  const searchClear = document.getElementById("searchClear");
+  const chips = document.querySelectorAll(".chip");
+  const viewAllLink = document.getElementById("viewAllLink");
+  const resultCount = document.getElementById("resultCount");
 
-dropzone.addEventListener("click", () => fileInput.click());
-dropzone.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") {
-    e.preventDefault();
-    fileInput.click();
+  if (!galleryGrid || !searchInput || !searchClear || !viewAllLink || !resultCount) return null;
+
+  let activeFilter = "all";
+  let visibleAlbums = albums;
+
+  function renderGallery() {
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.hidden = q.length === 0;
+
+    visibleAlbums = albums.filter((a) => {
+      const matchCat = activeFilter === "all" || a.category === activeFilter;
+      const haystack = `${a.title} ${labelFor(a.category)} ${a.date.slice(0, 4)}`.toLowerCase();
+      return matchCat && haystack.includes(q);
+    });
+
+    const scopeLabel = activeFilter === "all" ? "all divisions" : labelFor(activeFilter);
+    resultCount.textContent = `Showing ${visibleAlbums.length} of ${albums.length} albums · ${scopeLabel}`;
+
+    if (!visibleAlbums.length) {
+      galleryGrid.innerHTML = `
+        <div class="empty">
+          <p>No campus albums match your current search or category filter.</p>
+          <button type="button" class="btn btn-silver" id="emptyResetBtn">Reset filters</button>
+        </div>`;
+      document.getElementById("emptyResetBtn")?.addEventListener("click", resetFilters);
+      return;
+    }
+
+    galleryGrid.innerHTML = visibleAlbums
+      .map(
+        (a, i) => `
+        <article class="album">
+          <button type="button" class="album-thumb-btn" data-index="${i}" aria-label="Open ${escapeHtml(a.title)} in photo viewer">
+            <img src="${a.img}" alt="${escapeHtml(a.alt || a.title)}" loading="lazy">
+            <span class="album-open-pill" aria-hidden="true">INSPECT &nearr;</span>
+          </button>
+          <div class="album-body">
+            <div class="album-meta">
+              <span class="tag tag-${a.category}">${escapeHtml(labelFor(a.category))}</span>
+              <time datetime="${a.date}">${formatDate(a.date)}</time>
+            </div>
+            <h3>${escapeHtml(a.title)}</h3>
+            <div class="album-foot">
+              <span>${a.photos} photos</span>
+              <span>Archive ID #CC-${padTwo(i + 1)}</span>
+            </div>
+          </div>
+        </article>`
+      )
+      .join("");
   }
-});
 
-fileInput.addEventListener("change", () => {
-  addFiles(fileInput.files);
-  fileInput.value = "";
-});
-
-["dragenter", "dragover"].forEach((ev) =>
-  dropzone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    dropzone.classList.add("dragover");
-  })
-);
-
-["dragleave", "drop"].forEach((ev) =>
-  dropzone.addEventListener(ev, (e) => {
-    e.preventDefault();
-    dropzone.classList.remove("dragover");
-  })
-);
-
-dropzone.addEventListener("drop", (e) => {
-  if (e.dataTransfer?.files) {
-    addFiles(e.dataTransfer.files);
-  }
-});
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  let firstInvalid = null;
-
-  if (!files.length) {
-    fileError.textContent = "Please attach at least one event photo before submitting.";
-    firstInvalid = dropzone;
-  } else {
-    fileError.textContent = "";
+  function setFilter(id) {
+    activeFilter = id;
+    chips.forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.filter === id));
+    });
+    renderGallery();
   }
 
-  for (const field of requiredFields) {
-    const valid = validateSingleField(field);
-    if (!valid && !firstInvalid) {
-      firstInvalid = field.el;
+  function resetFilters() {
+    searchInput.value = "";
+    setFilter("all");
+  }
+
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => setFilter(chip.dataset.filter))
+  );
+  searchInput.addEventListener("input", renderGallery);
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    renderGallery();
+    searchInput.focus();
+  });
+  viewAllLink.addEventListener("click", resetFilters);
+
+  galleryGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-index]");
+    if (!btn) return;
+    lightboxCtrl.openWith(visibleAlbums, Number(btn.dataset.index));
+  });
+
+  renderGallery();
+  return { setFilter };
+}
+
+/* ============ Shared Login Button / Top-Right User Logo ============ */
+const AUTH_STORAGE_KEY = "campusConnectUser";
+
+function getStoredUser() {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.name ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveStoredUser(user) {
+  try {
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
+  } catch {
+    // Ignore storage quota/private mode failures
+  }
+}
+
+function clearStoredUser() {
+  try {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  } catch {
+    // Ignore storage failures
+  }
+}
+
+function initAuth() {
+  const authSlot = document.getElementById("authSlot");
+  const loginPageForm = document.getElementById("loginPageForm");
+  const loginSignedIn = document.getElementById("loginSignedIn");
+  const isLoginPage = window.location.pathname.endsWith("/login.html");
+
+  function renderLoginPageState(user) {
+    if (!loginPageForm || !loginSignedIn) return;
+    const signedName = document.getElementById("loginSignedName");
+    const signedRoll = document.getElementById("loginSignedRoll");
+    if (user) {
+      loginPageForm.hidden = true;
+      loginSignedIn.hidden = false;
+      if (signedName) signedName.textContent = user.name;
+      if (signedRoll) signedRoll.textContent = user.roll || "Campus Member";
+    } else {
+      loginPageForm.hidden = false;
+      loginSignedIn.hidden = true;
     }
   }
 
-  if (firstInvalid) {
-    firstInvalid.focus();
-    return;
+  function renderAuthSlot() {
+    if (!authSlot) return;
+    const user = getStoredUser();
+    renderLoginPageState(user);
+
+    if (!user) {
+      const currentAttr = isLoginPage ? ' aria-current="page"' : "";
+      authSlot.innerHTML = `<a href="./login.html" class="btn btn-silver nav-login" id="loginBtn"${currentAttr}>Login</a>`;
+      return;
+    }
+
+    const safeName = escapeHtml(user.name);
+    const safeRoll = escapeHtml(user.roll || "Campus Member");
+    authSlot.innerHTML = `
+      <button
+        type="button"
+        class="user-logo-btn"
+        id="userMenuBtn"
+        aria-label="Account menu for ${safeName}"
+        aria-expanded="false"
+        aria-controls="userMenu"
+        title="${safeName}"
+      >
+        <span class="user-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="user-online-dot"></span>
+        </span>
+      </button>
+      <div class="user-menu" id="userMenu" hidden>
+        <div class="user-menu-head">
+          <span class="user-avatar" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <div class="user-menu-meta">
+            <div class="user-menu-name">${safeName}</div>
+            <div class="user-menu-id">${safeRoll}</div>
+          </div>
+        </div>
+        <div class="user-menu-actions">
+          <a href="./upload.html" class="user-menu-link">Upload Photos</a>
+          <button type="button" class="user-logout-btn" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    `;
+
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    const userMenu = document.getElementById("userMenu");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    userMenuBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = userMenu.hidden;
+      userMenu.hidden = !willOpen;
+      userMenuBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    logoutBtn?.addEventListener("click", () => {
+      clearStoredUser();
+      renderAuthSlot();
+      showToast("Logged out of Campus Connect.");
+      document.getElementById("loginBtn")?.focus();
+    });
   }
 
-  const submittedCount = files.length;
-  const eventName = document.getElementById("event").value.trim();
-  showToast(`${submittedCount} photo${submittedCount > 1 ? "s" : ""} for "${eventName}" queued for NexDevs review!`);
+  if (loginPageForm) {
+    const authName = document.getElementById("authName");
+    const authRoll = document.getElementById("authRoll");
+    const authError = document.getElementById("authError");
+    const authDemoBtn = document.getElementById("authDemoBtn");
+    const loginPageLogout = document.getElementById("loginPageLogout");
 
-  files.forEach((f) => URL.revokeObjectURL(f.url));
-  files = [];
-  selectedDate = null;
-  setDatePopoverOpen(false);
-  renderPreviews();
-  form.reset();
-  captionCount.textContent = "0 / 200";
-  requiredFields.forEach((field) => {
-    field.el.classList.remove("is-invalid");
-    field.el.removeAttribute("aria-invalid");
-    field.err.textContent = "";
+    function completeLogin(name, roll) {
+      saveStoredUser({ name, roll });
+      renderAuthSlot();
+      window.location.href = "./index.html";
+    }
+
+    loginPageForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = authName?.value.trim() || "";
+      const roll = authRoll?.value.trim() || "";
+      if (!name || !roll) {
+        if (authError) {
+          authError.textContent = "Please enter both your name and roll number or campus email.";
+        }
+        (!name ? authName : authRoll)?.focus();
+        return;
+      }
+      completeLogin(name, roll);
+    });
+
+    authDemoBtn?.addEventListener("click", () => {
+      completeLogin("Aarav Sharma", "24CSE042");
+    });
+
+    loginPageLogout?.addEventListener("click", () => {
+      clearStoredUser();
+      renderAuthSlot();
+      showToast("Logged out of Campus Connect.");
+      authName?.focus();
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const userMenu = document.getElementById("userMenu");
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    if (userMenu && !userMenu.hidden && authSlot && !authSlot.contains(e.target)) {
+      userMenu.hidden = true;
+      userMenuBtn?.setAttribute("aria-expanded", "false");
+    }
   });
-});
+
+  document.addEventListener("keydown", (e) => {
+    const userMenu = document.getElementById("userMenu");
+    const userMenuBtn = document.getElementById("userMenuBtn");
+    if (e.key === "Escape" && userMenu && !userMenu.hidden) {
+      userMenu.hidden = true;
+      userMenuBtn?.setAttribute("aria-expanded", "false");
+      userMenuBtn?.focus();
+    }
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === AUTH_STORAGE_KEY) renderAuthSlot();
+  });
+
+  renderAuthSlot();
+}
 
 /* ============ Toast Notification ============ */
-const toast = document.getElementById("toast");
-let toastTimer;
-
 function showToast(msg) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
   toast.textContent = msg;
   toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 3600);
 }
 
 /* ============ Single Staggered Entrance Animation ============ */
-const revealEls = document.querySelectorAll(".reveal");
-if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
-  revealEls.forEach((el) => el.classList.add("visible"));
-} else {
+function initReveal() {
+  const revealEls = document.querySelectorAll(".reveal");
+  if (!revealEls.length) return;
+  if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("visible"));
+    return;
+  }
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -999,4 +722,15 @@ if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
   revealEls.forEach((el) => observer.observe(el));
 }
 
-document.getElementById("year").textContent = String(new Date().getFullYear());
+/* ============ Initialize Current Page ============ */
+initNavbar();
+initAuth();
+const lightboxCtrl = createLightboxController();
+initHero(lightboxCtrl);
+initGallery(lightboxCtrl);
+initReveal();
+
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = String(new Date().getFullYear());
+}
