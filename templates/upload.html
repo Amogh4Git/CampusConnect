@@ -4,31 +4,6 @@
 {% block description %}Submit your college event photos to Campus Connect by Team NexDevs.{% endblock %}
 
 {% block pre_main %}
-  <div class="ticker-bar" aria-hidden="true">
-    <div class="ticker-track">
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-    </div>
-  </div>
-
   <a href="{{ url_for('posts.upload') }}" class="edge-tab" aria-label="Current page: student photo upload">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
     <span>UPLOAD</span>
@@ -37,15 +12,13 @@
 
 {% block content %}
   <section class="section container placeholder-section">
-    <div class="auth-card login-page-card">
+    <div class="about-card placeholder-card">
       <div class="holo-strip" aria-hidden="true"></div>
-      <div class="auth-card-body">
-        <div class="login-page-head">
-          <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // UPLOAD</span>
-          <h1>Upload Memory</h1>
-          <p class="login-page-desc">Share an event capture with Campus Connect (PNG, JPG, JPEG, WEBP, GIF — max 5 MB).</p>
+      <div class="about-inner">
+        <div class="placeholder-badges">
+          <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>UPLOAD</span>
         </div>
-
+        <h1>Student Photo Upload</h1>
         <form class="auth-form" method="POST" action="{{ url_for('posts.upload') }}" enctype="multipart/form-data">
           <div class="field">
             <label for="image">Image File <span class="req" aria-hidden="true">*</span></label>
@@ -59,8 +32,9 @@
             <input type="checkbox" id="anonymous" name="anonymous" value="1">
             <label for="anonymous">Post anonymously</label>
           </div>
-          <div class="auth-actions">
+          <div class="placeholder-actions">
             <button type="submit" class="btn btn-volt">Upload</button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-silver">Back to Home</a>
             <a href="{{ url_for('main.gallery') }}" class="btn btn-silver">Browse Gallery</a>
           </div>
         </form>
@@ -68,113 +42,3 @@
     </div>
   </section>
 {% endblock %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upload Photos — Campus Connect by NexDevs</title>
-  <meta name="description" content="Submit your college event photos to Campus Connect by Team NexDevs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="navbar">
-    <nav class="container nav-inner" aria-label="Main navigation">
-      <a href="./index.html" class="logo" aria-label="Campus Connect Home">
-        <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="./index.html">Home</a></li>
-        <li><a href="./gallery.html">Events</a></li>
-        <li><a href="./about.html">About</a></li>
-      </ul>
-
-      <div class="nav-right">
-        <div class="auth-slot" id="authSlot">
-          <a href="./login.html" class="btn btn-silver nav-login" id="loginBtn">Login</a>
-        </div>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span>
-        </button>
-      </div>
-    </nav>
-
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="./index.html">Home</a>
-      <a href="./gallery.html">Events</a>
-      <a href="./about.html">About</a>
-    </div>
-  </header>
-
-  <a href="./upload.html" class="edge-tab" aria-label="Current page: student photo upload">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>UPLOAD</span>
-  </a>
-
-  <main id="main">
-    <section class="section container placeholder-section">
-      <div class="about-card placeholder-card">
-        <div class="holo-strip" aria-hidden="true"></div>
-        <div class="about-inner">
-          <div class="placeholder-badges">
-            <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>UPLOAD</span>
-          </div>
-          <h1>Student Photo Upload</h1>
-          <p>
-            The dedicated Upload Photos page is under development. Soon students will be able to submit event captures, attach event metadata, and track review status directly on this page.
-          </p>
-          <div class="placeholder-actions">
-            <a href="./index.html" class="btn btn-volt">Back to Home</a>
-            <a href="./gallery.html" class="btn btn-silver">Browse Gallery</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="./index.html" class="logo" aria-label="Campus Connect Home">
-          <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
-        </a>
-        <p class="footer-desc">The digital photo library of our college — crafted like a tactile campus scrapbook for modern student memories.</p>
-        <div class="socials">
-          <a href="./about.html" aria-label="Campus Connect on Instagram">IG</a>
-          <a href="./about.html" aria-label="Campus Connect on LinkedIn">IN</a>
-          <a href="./about.html" aria-label="Campus Connect on YouTube">YT</a>
-        </div>
-      </div>
-
-      <div>
-        <h4>Quick links</h4>
-        <ul>
-          <li><a href="./index.html">Home</a></li>
-          <li><a href="./gallery.html">Events</a></li>
-          <li><a href="./upload.html">Upload Photos</a></li>
-          <li><a href="./about.html">About NexDevs</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4>Categories</h4>
-        <ul>
-          <li><a href="./gallery.html?category=cultural">Cultural</a></li>
-          <li><a href="./gallery.html?category=sports">Sports</a></li>
-          <li><a href="./gallery.html?category=technical">Technical</a></li>
-          <li><a href="./gallery.html?category=events">Other Events</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="container copyright">&copy; <span id="year"></span> Campus Connect — Built by Team NexDevs. All rights reserved.</p>
-  </footer>
-
-  <script src="./script.js"></script>
-</body>
-</html>

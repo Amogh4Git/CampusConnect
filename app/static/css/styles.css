@@ -1873,16 +1873,59 @@ h2 {
   text-shadow: none;
 }
 
+.btn-silver::before {
+  display: none;
+}
+
 .btn-silver:hover,
 .link-arrow:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.36);
 }
 
+.skip-link {
+  background: #ffffff;
+  color: #000000;
+}
+
+.edge-tab {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.edge-tab:hover {
+  background: #e2e2e2;
+  border-color: #e2e2e2;
+  filter: none;
+}
+
+.tech-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.live-led {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28), 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+.tilt-sticker {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: none;
+}
+
 .toolbar,
 .album,
 .empty,
 .user-menu,
+.auth-card,
 .login-page-card,
 .about-card {
   background: #0d0d0d;
@@ -1897,9 +1940,75 @@ h2 {
 
 .album h3,
 .section-head h2,
-.eyebrow {
+.eyebrow,
+.login-page-head h1,
+.placeholder-card h1,
+.field label {
   color: #ffffff;
   text-shadow: none;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: #161616;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8c8c8c;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.field input.is-invalid,
+.field select.is-invalid {
+  background: #241010;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.field input[type="file"]::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.field input[type="file"]::file-selector-button:hover {
+  background: #e2e2e2;
+}
+
+.error,
+.field-error {
+  color: #ff6b6b;
+}
+
+.login-status-text {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e5e5e5;
+  box-shadow: none;
+}
+
+.nav-login[aria-current="page"] {
+  border-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
 }
 
 .chip {
@@ -1938,13 +2047,96 @@ h2 {
   border-color: #ffffff;
 }
 
-.user-menu-name,
-.user-menu-link {
+.user-online-dot {
+  background: #22c55e;
+  border-color: #0d0d0d;
+  box-shadow: none;
+}
+
+.user-menu-head {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.user-menu-name {
   color: #ffffff;
 }
 
 .user-menu-id {
   color: #9a9a9a;
+}
+
+.user-menu-link {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  box-shadow: none;
+}
+
+.user-menu-link:hover {
+  background: #e2e2e2;
+  border-color: #e2e2e2;
+}
+
+.user-logout-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.user-logout-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.auth-modal {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.auth-close {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.toast {
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left: 4px solid #ffffff;
+  box-shadow: var(--raised-lg);
+}
+
+.lightbox {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.lb-frame {
+  background: #0d0d0d;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.lb-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lb-frame img {
+  background: #161616;
+}
+
+.lb-frame figcaption {
+  color: #ffffff;
+}
+
+.lb-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: none;
 }
 
 /* ============ Events Page Sort Bar ============ */
@@ -2006,8 +2198,295 @@ h2 {
   outline-offset: 2px;
 }
 
-/* ============ Flask Overrides: Dark-Mode Forms, Pills & Flash Messages ============ */
-.tech-pill,
+/* ============ About Page — Vertical Scrollable Cards (Home Card Formatting) ============ */
+.about-works {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 1.5rem clamp(0.75rem, 1.5vw, 1.5rem) 4rem;
+}
+
+.about-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-inline: 0.5rem;
+}
+
+.about-block-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cards-fg);
+  margin: 0;
+  text-align: right;
+  text-shadow: none;
+}
+
+/* Section 1: What is Campus Connect */
+.about-intro-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+    linear-gradient(180deg, #111111 0%, #080808 60%, #050505 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.about-intro-card:hover {
+  transform: scale(1.01);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.about-intro-card__body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.about-intro-card__heading {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--cards-fg);
+  margin: 0;
+}
+
+.about-intro-card__desc {
+  max-width: 72ch;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.about-intro-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.about-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.about-meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cards-fg);
+}
+
+/* Section 2: Who Are We — Vertical Team Cards */
+.team-grid {
+  --team-gap: clamp(0.65rem, 1vw, 1rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--team-gap);
+  align-items: stretch;
+  justify-items: stretch;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.member-card {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(300px, 23vw, 350px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  border-radius: var(--card-radius);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+    linear-gradient(180deg, #111111 0%, #080808 60%, #050505 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: clamp(1.25rem, 1.8vw, 1.85rem) clamp(0.85rem, 1.2vw, 1.4rem);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.team-grid:hover .member-card:not(:hover) {
+  transform: scale(0.975);
+}
+
+.team-grid .member-card:hover {
+  transform: scale(1.025);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.member-card__top {
+  width: 100%;
+  min-height: 3.1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.member-name {
+  font-family: var(--font-head);
+  font-size: clamp(1.05rem, 1.35vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cards-fg);
+  margin: 0;
+}
+
+.member-details {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 0.8vw, 0.85rem);
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.member-detail-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.member-detail-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.62rem, 0.68vw, 0.68rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.member-detail-value {
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  word-break: break-word;
+}
+
+.member-detail-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.32);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.member-detail-link:hover {
+  text-decoration-color: #ffffff;
+}
+
+@media (max-width: 1023px) {
+  .member-card {
+    min-height: 320px;
+    padding: 1.5rem 1.35rem;
+  }
+
+  .member-name {
+    font-size: 1.35rem;
+  }
+
+  .member-detail-label {
+    font-size: 0.68rem;
+  }
+
+  .member-detail-value {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-works {
+    gap: 2rem;
+    padding-top: 1.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .about-intro-card,
+  .member-card {
+    border-radius: 1.5rem;
+  }
+
+  .about-intro-card {
+    min-height: 360px;
+  }
+
+  .member-card {
+    min-height: 300px;
+    padding: 1.4rem 1.25rem;
+  }
+
+  .team-grid:hover .member-card:not(:hover),
+  .team-grid .member-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-intro-card,
+  .member-card {
+    transition-duration: 1ms;
+  }
+}
+
+/* ============ Flask Overrides: Forms, Badges, Flash Messages & Profile ============ */
 .team-badge {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.2);
@@ -2016,32 +2495,10 @@ h2 {
   box-shadow: none;
 }
 
-.login-page-head h1,
-.placeholder-card h1,
-.field label {
-  color: #ffffff;
-  text-shadow: none;
-}
-
-.field input,
-.field select,
-.field textarea {
-  background: #141414;
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  box-shadow: none;
-}
-
-.field input::placeholder,
-.field textarea::placeholder {
-  color: #7c7c7c;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+.about-inner .auth-form {
+  max-width: 480px;
+  margin: 1.5rem auto 0;
+  text-align: left;
 }
 
 .checkbox-field {
