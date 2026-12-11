@@ -2300,25 +2300,43 @@ h2 {
 
 /* Section 2: Who Are We — Vertical Team Cards */
 .team-grid {
+  --team-gap: clamp(0.65rem, 1vw, 1rem);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-  gap: var(--card-gap);
+  grid-template-columns: 1fr;
+  gap: var(--team-gap);
   align-items: stretch;
+  justify-items: stretch;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .member-card {
   position: relative;
   overflow: hidden;
-  min-height: 360px;
+  min-height: clamp(300px, 23vw, 350px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
   border-radius: var(--card-radius);
   background:
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
     linear-gradient(180deg, #111111 0%, #080808 60%, #050505 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 1.85rem 1.55rem;
+  padding: clamp(1.25rem, 1.8vw, 1.85rem) clamp(0.85rem, 1.2vw, 1.4rem);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
@@ -2332,14 +2350,18 @@ h2 {
 }
 
 .member-card__top {
+  width: 100%;
+  min-height: 3.1em;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .member-name {
   font-family: var(--font-head);
-  font-size: 1.55rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.45rem);
   font-weight: 700;
   line-height: 1.15;
   color: var(--cards-fg);
@@ -2347,30 +2369,36 @@ h2 {
 }
 
 .member-details {
+  width: 100%;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.6rem, 0.8vw, 0.85rem);
+  margin-top: 1rem;
+  padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .member-detail-row {
+  width: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.2rem;
 }
 
 .member-detail-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.2em;
+  font-size: clamp(0.62rem, 0.68vw, 0.68rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted-text);
 }
 
 .member-detail-value {
-  font-size: 0.92rem;
+  font-size: clamp(0.76rem, 0.9vw, 0.92rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
   word-break: break-word;
@@ -2386,6 +2414,25 @@ h2 {
 
 .member-detail-link:hover {
   text-decoration-color: #ffffff;
+}
+
+@media (max-width: 1023px) {
+  .member-card {
+    min-height: 320px;
+    padding: 1.5rem 1.35rem;
+  }
+
+  .member-name {
+    font-size: 1.35rem;
+  }
+
+  .member-detail-label {
+    font-size: 0.68rem;
+  }
+
+  .member-detail-value {
+    font-size: 0.9rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2405,7 +2452,7 @@ h2 {
   }
 
   .member-card {
-    min-height: 360px;
+    min-height: 300px;
     padding: 1.4rem 1.25rem;
   }
 
