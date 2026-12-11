@@ -7,7 +7,7 @@
 ## Features
 
 - **Institute-Restricted Authentication (`/signup/`, `/login/`, `/profile/`, `/logout/`):**
-  - Enforces `@iiitl.ac.in` email addresses via regex validation (`^[a-zA-Z0-9._%+-]+@iiitl\.ac\.in$`).
+  - Enforces `@iiitl.ac.in` email addresses by regex validation (`^[a-zA-Z0-9._%+-]+@iiitl\.ac\.in$`).
   - Validates minimum 6-character passwords, enforces unique emails, hashes passwords with Werkzeug, and manages login state via Flask sessions.
 - **Validated Photo Uploads (`/upload/`):**
   - Login-required upload workflow accepting `png`, `jpg`, `jpeg`, `webp`, and `gif` files up to `5 MB` (`MAX_CONTENT_LENGTH` with a `413` error handler).
