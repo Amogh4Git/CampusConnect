@@ -1,11 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>events</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Campus Connect — College Digital Photo Library by NexDevs{% endblock %}
+
+{% block content %}
+  <!-- ============ Minimal Editorial Introduction ============ -->
+  <section class="intro-editorial" aria-labelledby="introHeading">
+    <p class="intro-eyebrow">CAMPUS CONNECT</p>
+    <div class="intro-row">
+      <h1 id="introHeading" class="intro-heading">Events</h1>
+    </div>
+    <hr class="intro-divider" aria-hidden="true">
+  </section>
+
+  <!-- ============ Expanding Rectangular Category Cards ============ -->
+  <section class="works" aria-label="Event categories">
+    <div class="works__row" id="works-row">
+      <a class="card" href="{{ url_for('main.index') }}" aria-label="Recent Events, All Divisions, 2026">
+        <div class="card__layer card__thumb">
+          <img src="{{ url_for('static', filename='img/Aakrithi_5.0.heic') }}" alt="Recent Events">
+        </div>
+        <div class="card__info">
+          <div class="card__glass">
+            <h3 class="card__title">Recent Events</h3>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="{{ url_for('main.index') }}" aria-label="Tech Events, Hackathons and Robotics, 2026">
+        <div class="card__layer card__thumb">
+          <img src="https://techkriti.org/hackathons/ai-kaushal-art.jpg" alt="Tech Events">
+        </div>
+        <div class="card__info">
+          <div class="card__glass">
+            <h3 class="card__title">Tech Events</h3>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="{{ url_for('main.index') }}" aria-label="Cultural Events, Fests and Pro-Nite, 2026">
+        <div class="card__layer card__thumb">
+          <img src="{{ url_for('static', filename='img/Infinito_5.0.heic') }}" alt="Cultural Events">
+        </div>
+        <div class="card__info">
+          <div class="card__glass">
+            <h3 class="card__title">Cultural Events</h3>
+          </div>
+        </div>
+      </a>
+
+      <a class="card" href="{{ url_for('main.index') }}" aria-label="Sports Events, Athletics and Varsity, 2026">
+        <div class="card__layer card__thumb">
+          <img src="{{ url_for('static', filename='img/Athlon\'26.webp') }}" alt="Sports Events">
+        </div>
+        <div class="card__info">
+          <div class="card__glass">
+            <h3 class="card__title">Sports Events</h3>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+{% endblock %}

@@ -1,11 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Gallery — Campus Connect by NexDevs{% endblock %}
+{% block description %}Browse all uploaded Campus Connect memories.{% endblock %}
+
+{% block content %}
+  <section class="section container events-page" aria-labelledby="galleryHeading">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">ARCHIVE // UPLOADED MEMORIES</span>
+        <h1 id="galleryHeading" class="events-heading">Gallery</h1>
+      </div>
+      <div class="gallery-head-actions">
+        <span class="result-count" aria-live="polite">
+          Showing {{ posts|length }} uploaded {{ "memory" if posts|length == 1 else "memories" }}
+        </span>
+        <a href="{{ url_for('posts.upload') }}" class="btn btn-volt">Upload Memory</a>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="uploadedGalleryGrid" aria-live="polite">
+      {% if posts %}
+        {% for post in posts %}
+          {% set author_label = "Anonymous" if post.anonymous else post.uploader.username %}
+          <article class="album">
+            <button
+              type="button"
+              class="album-thumb-btn"
+              data-index="{{ loop.index0 }}"
+              data-lb-src="{{ url_for('static', filename='uploads/' ~ post.file_name) }}"
+              data-lb-caption="{{ post.caption or 'Untitled Memory' }}"
+              data-lb-tag="{{ author_label }}"
+              aria-label="Open {{ post.caption or 'Campus Memory' }} in photo viewer"
+            >
+              <img
+                src="{{ url_for('static', filename='uploads/' ~ post.file_name) }}"
+                alt="{{ post.caption or 'Campus Memory' }}"
+                loading="lazy"
+              >
+              <span class="album-open-pill" aria-hidden="true">INSPECT &nearr;</span>
+            </button>
+            <div class="album-body">
+              <div class="album-meta">
+                <span class="tag">{{ author_label }}</span>
+                <span>{{ "Verified" if post.verified else "Pending Review" }}</span>
+              </div>
+              <h3>{{ post.caption or "Untitled Memory" }}</h3>
+              <div class="album-foot">
+                <span>By {{ author_label }}</span>
+                <span>Post #CC-{{ "%02d"|format(post.id) }}</span>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty">
+          <p>No memories have been uploaded yet. Be the first to share one!</p>
+          <a href="{{ url_for('posts.upload') }}" class="btn btn-volt">Upload Your First Memory</a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_body %}
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCaption">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
+    <figure class="lb-frame">
+      <div class="lb-topbar">
+        <span class="lb-tag" id="lbTag">ARCHIVE</span>
+        <span class="lb-counter" id="lbCounter">01 / 01</span>
+      </div>
+      <img id="lbImg" src="" alt="">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">&rarr;</button>
+  </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Campus Connect by NexDevs{% endblock %}
+{% block description %}View your Campus Connect account details.{% endblock %}
+
+{% block content %}
+  <section class="section container placeholder-section">
+    <div class="auth-card login-page-card">
+      <div class="holo-strip" aria-hidden="true"></div>
+      <div class="auth-card-body">
+        <div class="login-page-head">
+          <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // PROFILE</span>
+          <h1>Your Profile</h1>
+          <p class="login-page-desc">Signed-in IIIT Lucknow account details.</p>
+        </div>
+
+        <div class="profile-details">
+          <div class="profile-row">
+            <span class="profile-label">Username</span>
+            <span class="profile-value">{{ user.username }}</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">Email</span>
+            <span class="profile-value">{{ user.email }}</span>
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <a href="{{ url_for('posts.upload') }}" class="btn btn-volt">Upload Memory</a>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn-silver">Log Out</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

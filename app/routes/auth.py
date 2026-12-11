@@ -76,6 +76,22 @@ def login():
     return render_template("login.html")
 
 
+@auth.route("/profile/")
+def profile():
+    user_id = session.get("user_id")
+    if not user_id:
+        flash("Please log in to view your profile.", "error")
+        return redirect(url_for("auth.login"))
+
+    user = db.session.get(User, user_id)
+    if not user:
+        session.clear()
+        flash("Session expired. Please log in again.", "error")
+        return redirect(url_for("auth.login"))
+
+    return render_template("profile.html", user=user)
+
+
 @auth.route("/logout/")
 def logout():
     session.clear()

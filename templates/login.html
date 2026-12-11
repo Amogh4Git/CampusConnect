@@ -1,48 +1,85 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In - Campus Connect</title>
-</head>
-<body>
-    <h1>Log In</h1>
+{% extends "base.html" %}
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <ul>
-                {% for category, message in messages %}
-                    <li><strong>{{ category }}:</strong> {{ message }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-    {% endwith %}
+{% block title %}Log In — Campus Connect by NexDevs{% endblock %}
+{% block description %}Sign in to Campus Connect with your @iiitl.ac.in email address.{% endblock %}
 
-    <form method="POST" action="{{ url_for('auth.login') }}">
-        <div>
-            <label for="email">IIITL Email:</label><br>
+{% block pre_main %}
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
+      <span>•</span>
+      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
+      <span>•</span>
+      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
+      <span>•</span>
+      <span>INTER-COLLEGE ATHLETICS REEL</span>
+      <span>•</span>
+      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
+      <span>•</span>
+      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
+      <span>•</span>
+      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
+      <span>•</span>
+      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
+      <span>•</span>
+      <span>INTER-COLLEGE ATHLETICS REEL</span>
+      <span>•</span>
+      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <a href="{{ url_for('posts.upload') }}" class="edge-tab" aria-label="Go to student photo upload page">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <span>UPLOAD</span>
+  </a>
+{% endblock %}
+
+{% block content %}
+  <section class="section container placeholder-section">
+    <div class="auth-card login-page-card">
+      <div class="holo-strip" aria-hidden="true"></div>
+      <div class="auth-card-body">
+        <div class="login-page-head">
+          <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // LOGIN</span>
+          <h1>Student Login</h1>
+          <p class="login-page-desc">Sign in with your @iiitl.ac.in email address to access your profile and upload memories.</p>
+        </div>
+
+        <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}">
+          <div class="field">
+            <label for="email">IIITL Email <span class="req" aria-hidden="true">*</span></label>
             <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ email or '' }}"
-                placeholder="xxxxxxxxx@iiitl.ac.in"
-                pattern="[^@\s]+@iiitl\.ac\.in"
-                title="Only @iiitl.ac.in email addresses are allowed"
-                required
+              id="email"
+              name="email"
+              type="email"
+              value="{{ email or '' }}"
+              placeholder="xxxxxxxxx@iiitl.ac.in"
+              pattern="[^@\s]+@iiitl\.ac\.in"
+              title="Only @iiitl.ac.in email addresses are allowed"
+              required
+              autocomplete="email"
             >
-        </div>
-        <br>
-        <div>
-            <label for="password">Password:</label><br>
-            <input type="password" id="password" name="password" required>
-        </div>
-        <br>
-        <button type="submit">Log In</button>
-    </form>
+          </div>
+          <div class="field">
+            <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-volt">Log In</button>
+            <a href="{{ url_for('auth.signup') }}" class="btn btn-silver">Create Account</a>
+          </div>
+        </form>
 
-    <p>Don't have an account? <a href="{{ url_for('auth.signup') }}">Sign Up</a></p>
-    <p><a href="{{ url_for('main.index') }}">Back to Home</a></p>
-</body>
-</html>
-
+        <p class="auth-switch">Don't have an account? <a href="{{ url_for('auth.signup') }}">Sign Up</a></p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

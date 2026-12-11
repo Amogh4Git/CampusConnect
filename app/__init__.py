@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask
+from flask import Flask, flash, redirect, url_for
 
 from app.extensions import db, migrate
 
@@ -20,6 +20,16 @@ def create_app():
         "sqlite:///campusconnect.db"
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["UPLOAD_FOLDER"] = os.path.join(app.static_folder, "uploads")
+    app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB
+    app.config["ALLOWED_EXTENSIONS"] = {"png", "jpg", "jpeg", "webp", "gif"}
+
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+
+    @app.errorhandler(413)
+    def file_too_large(_error):
+        flash("File is too large. Maximum allowed size is 5 MB.", "error")
+        return redirect(url_for("posts.upload"))
 
     db.init_app(app)
     migrate.init_app(app, db, render_as_batch=True)

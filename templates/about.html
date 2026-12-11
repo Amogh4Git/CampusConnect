@@ -1,11 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}About Us — Campus Connect by NexDevs{% endblock %}
+{% block description %}About Campus Connect and Team NexDevs, builders of the college digital photo library.{% endblock %}
+
+{% block pre_main %}
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
+      <span>•</span>
+      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
+      <span>•</span>
+      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
+      <span>•</span>
+      <span>INTER-COLLEGE ATHLETICS REEL</span>
+      <span>•</span>
+      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
+      <span>•</span>
+      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
+      <span>•</span>
+      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
+      <span>•</span>
+      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
+      <span>•</span>
+      <span>INTER-COLLEGE ATHLETICS REEL</span>
+      <span>•</span>
+      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <a href="{{ url_for('posts.upload') }}" class="edge-tab" aria-label="Go to student photo upload page">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+    <span>UPLOAD</span>
+  </a>
+{% endblock %}
+
+{% block content %}
+  <section class="section container placeholder-section">
+    <div class="about-card placeholder-card">
+      <div class="holo-strip" aria-hidden="true"></div>
+      <div class="about-inner">
+        <div class="placeholder-badges">
+          <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // ABOUT US</span>
+          <span class="tilt-sticker">UNDER DEVELOPMENT</span>
+        </div>
+        <h1>About Campus Connect</h1>
+        <p>
+          This dedicated About Us page is under development. Team NexDevs will expand this page with project story, student contributor credits, and archive guidelines.
+        </p>
+        <div class="about-pills">
+          <span class="team-badge">
+            <span class="holo-dot" aria-hidden="true"></span>
+            Built by Team <b>NexDevs</b>
+          </span>
+        </div>
+        <div class="placeholder-actions">
+          <a href="{{ url_for('main.index') }}" class="btn btn-volt">Back to Home</a>
+          <a href="{{ url_for('posts.upload') }}" class="btn btn-silver">Upload Photos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
