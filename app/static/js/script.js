@@ -1,11 +1,6 @@
-/* ==========================================================================
-   Campus Connect — Modular Multi-Page Interactive Logic
-   Pure Vanilla JS · Zero Dependencies · Team NexDevs
-   ========================================================================== */
-
 const padTwo = (n) => String(n).padStart(2, "0");
 
-/* ============ Shared Navbar & Mobile Menu ============ */
+// navbar and mobile menu
 function initNavbar() {
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
@@ -33,7 +28,7 @@ function initNavbar() {
   });
 }
 
-/* ============ Light-Table Lightbox ============ */
+// photo lightbox
 function createLightboxController() {
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
@@ -111,7 +106,7 @@ function createLightboxController() {
   return { openWith };
 }
 
-/* ============ Server-Rendered Gallery Lightbox ============ */
+// uploaded gallery lightbox
 function initUploadedGalleryLightbox(lightboxCtrl) {
   const grid = document.getElementById("uploadedGalleryGrid");
   if (!grid) return;
@@ -133,7 +128,7 @@ function initUploadedGalleryLightbox(lightboxCtrl) {
   });
 }
 
-/* ============ Server-Rendered User Menu Dropdown ============ */
+// user menu dropdown
 function initAuth() {
   const authSlot = document.getElementById("authSlot");
   const userMenuBtn = document.getElementById("userMenuBtn");
@@ -163,7 +158,7 @@ function initAuth() {
   });
 }
 
-/* ============ Initialize Current Page ============ */
+// init page
 initNavbar();
 initAuth();
 const lightboxCtrl = createLightboxController();

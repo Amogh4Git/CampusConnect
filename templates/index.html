@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block content %}
-  <!-- ============ Minimal Editorial Introduction ============ -->
+  <!-- intro -->
   <section class="intro-editorial" aria-labelledby="introHeading">
     <p class="intro-eyebrow">CAMPUS CONNECT</p>
     <div class="intro-row">
@@ -20,10 +20,10 @@
     <hr class="intro-divider" aria-hidden="true">
   </section>
 
-  <!-- ============ Expanding Rectangular Category Cards ============ -->
+  <!-- category cards -->
   <section class="works" aria-label="Event categories">
     <div class="works__row">
-      <!-- 1. Recent Events -->
+      <!-- recent events -->
       <a class="card" href="{{ url_for('main.gallery') }}" aria-label="Recent Events, All Divisions, 2026">
         <div class="card__layer">
           <img src="{{ url_for('static', filename='img/Aakrithi_5.0.heic') }}" alt="Recent Events" />
@@ -35,7 +35,7 @@
         </div>
       </a>
 
-      <!-- 2. Tech Events -->
+      <!-- tech events -->
       <a class="card" href="{{ url_for('main.gallery') }}" aria-label="Tech Events, Hackathons &amp; Robotics, 2026">
         <div class="card__layer">
           <img src="https://techkriti.org/hackathons/ai-kaushal-art.jpg" alt="Tech Events" />
@@ -47,7 +47,7 @@
         </div>
       </a>
 
-      <!-- 3. Cultural Events -->
+      <!-- cultural events -->
       <a class="card" href="{{ url_for('main.gallery') }}" aria-label="Cultural Events, Fests &amp; Pro-Nite, 2026">
         <div class="card__layer">
           <img src="{{ url_for('static', filename='img/Infinito_5.0.heic') }}" alt="Cultural Events" />
@@ -59,7 +59,7 @@
         </div>
       </a>
 
-      <!-- 4. Sports Events -->
+      <!-- sports events -->
       <a class="card" href="{{ url_for('main.gallery') }}" aria-label="Sports Events, Athletics &amp; Varsity, 2026">
         <div class="card__layer">
           <img src="{{ url_for('static', filename="img/Athlon'26.webp") }}" alt="Sports Events" />

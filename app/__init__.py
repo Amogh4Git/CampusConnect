@@ -21,7 +21,7 @@ def create_app():
     )
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["UPLOAD_FOLDER"] = os.path.join(app.static_folder, "uploads")
-    app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB
+    app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 mb
     app.config["ALLOWED_EXTENSIONS"] = {"png", "jpg", "jpeg", "webp", "gif"}
 
     os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
