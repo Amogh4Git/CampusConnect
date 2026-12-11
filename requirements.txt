@@ -4,3 +4,4 @@ Flask-Migrate
 Flask-WTF
 PyMySQL
 python-dotenv
+gunicorn
