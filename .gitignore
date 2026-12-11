@@ -6,3 +6,5 @@
 app/static/uploads/
 reference
 app/app.py
+app/__pycache__
+*__pycache__
