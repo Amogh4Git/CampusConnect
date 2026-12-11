@@ -44,45 +44,6 @@ const CAMPUS_CONNECT_DATA = {
     },
   ],
 
-  heroPolaroids: [
-    {
-      caption: "Pro-Nite '26",
-      tag: "Cultural",
-      category: "cultural",
-      date: "2026-11-15",
-      pin: "coral",
-      img: "./img/concert.jpg",
-      alt: "Students cheering at the outdoor campus amphitheater night concert illuminated by violet and cyan beams",
-    },
-    {
-      caption: "HackNex 24H",
-      tag: "Technical",
-      category: "technical",
-      date: "2026-10-18",
-      pin: "cyan",
-      img: "./img/hackathon.jpg",
-      alt: "Four students collaborating around glowing laptops during the 24-hour night hackathon",
-    },
-    {
-      caption: "100m Finals",
-      tag: "Sports",
-      category: "sports",
-      date: "2026-10-28",
-      pin: "volt",
-      img: "./img/sports.png",
-      alt: "Varsity sprinters racing down the red stadium track in front of cheering spectators",
-    },
-    {
-      caption: "Fest Night",
-      tag: "Campus",
-      category: "events",
-      date: "2026-08-22",
-      pin: "magenta",
-      img: "./img/hero.png",
-      alt: "Friends clapping and smiling beneath warm campus string lights during fest night",
-    },
-  ],
-
   albums: [
     {
       title: "Utsav 2026 — Annual Cultural Fest",
@@ -141,55 +102,10 @@ const CAMPUS_CONNECT_DATA = {
       alt: "New students enjoying live music under festival string lights",
     },
   ],
-
-  highlights: [
-    {
-      caption: "Pro-Nite stage lasers",
-      category: "cultural",
-      date: "2026-11-15",
-      img: "./img/concert.jpg",
-      alt: "Electric purple and cyan spotlights shining over the amphitheater crowd",
-    },
-    {
-      caption: "HackNex midnight build",
-      category: "technical",
-      date: "2026-10-18",
-      img: "./img/hackathon.jpg",
-      alt: "Team huddled around glowing laptops in the glass innovation atrium",
-    },
-    {
-      caption: "Utsav main stage finale",
-      category: "cultural",
-      date: "2026-11-14",
-      img: "./img/cultural.png",
-      alt: "Dance troupe celebrating at the climax of Utsav cultural night",
-    },
-    {
-      caption: "Track relay final stretch",
-      category: "sports",
-      date: "2026-10-28",
-      img: "./img/sports.png",
-      alt: "Sprinters pushing for the finish line at the athletics meet",
-    },
-    {
-      caption: "Autonomous rover bench test",
-      category: "technical",
-      date: "2026-09-12",
-      img: "./img/technical.png",
-      alt: "Students testing LED indicators on their custom robotics chassis",
-    },
-    {
-      caption: "Caps in the evening sky",
-      category: "events",
-      date: "2026-05-20",
-      img: "./img/events.png",
-      alt: "Graduating class celebrating their convocation on the lawn",
-    },
-  ],
 };
 
 /* ============ Utilities ============ */
-const { categories, heroPolaroids, albums, highlights } = CAMPUS_CONNECT_DATA;
+const { categories, albums } = CAMPUS_CONNECT_DATA;
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const labelFor = (id) => categories.find((c) => c.id === id)?.name ?? id;
 const formatDate = (iso) =>
@@ -316,106 +232,11 @@ function createLightboxController() {
   return { openWith };
 }
 
-/* ============ Hero Stats & Cork Board Polaroid Stack ============ */
-function initHero(lightboxCtrl) {
-  const heroStats = document.getElementById("heroStats");
-  if (heroStats) {
-    const totalPhotos = categories.reduce((sum, cat) => sum + cat.count, 0);
-    heroStats.innerHTML = `
-      <div class="stat-plate">
-        <dt>Archived Photos</dt>
-        <dd>${totalPhotos.toLocaleString("en-IN")}+</dd>
-      </div>
-      <div class="stat-plate">
-        <dt>Event Divisions</dt>
-        <dd>${padTwo(categories.length)}</dd>
-      </div>
-      <div class="stat-plate">
-        <dt>Live Albums</dt>
-        <dd>${padTwo(albums.length)}</dd>
-      </div>
-    `;
-  }
-
-  const polaroidStack = document.getElementById("polaroidStack");
-  const polaroidCounter = document.getElementById("polaroidCounter");
-  const shuffleBtn = document.getElementById("shufflePolaroids");
-  const inspectBtn = document.getElementById("inspectFrontPolaroid");
-
-  if (!polaroidStack || !polaroidCounter || !shuffleBtn || !inspectBtn) return;
-
-  let frontPolaroidIndex = 0;
-
-  function updatePolaroidPositions() {
-    const cards = polaroidStack.querySelectorAll(".polaroid");
-    const count = cards.length;
-    cards.forEach((card, i) => {
-      const pos = (i - frontPolaroidIndex + count) % count;
-      card.classList.remove("pos-0", "pos-1", "pos-2", "pos-3");
-      card.classList.add(`pos-${pos}`);
-    });
-    polaroidCounter.textContent = `SNAP ${padTwo(frontPolaroidIndex + 1)} / ${padTwo(count)}`;
-  }
-
-  function renderPolaroidStack() {
-    polaroidStack.innerHTML = heroPolaroids
-      .map(
-        (p, i) => `
-        <figure class="polaroid" data-index="${i}" data-pin="${p.pin}">
-          <button type="button" class="polaroid-btn" aria-label="View polaroid: ${escapeHtml(p.caption)} (${escapeHtml(p.tag)})">
-            <img src="${p.img}" alt="${escapeHtml(p.alt)}">
-          </button>
-          <figcaption>
-            <span>${escapeHtml(p.caption)}</span>
-            <span class="polaroid-tag">${escapeHtml(p.tag)}</span>
-          </figcaption>
-        </figure>`
-      )
-      .join("");
-    updatePolaroidPositions();
-  }
-
-  function cyclePolaroid(step = 1) {
-    frontPolaroidIndex = (frontPolaroidIndex + step + heroPolaroids.length) % heroPolaroids.length;
-    updatePolaroidPositions();
-  }
-
-  const polaroidLightboxItems = heroPolaroids.map((p) => ({
-    title: p.caption,
-    category: p.category,
-    date: p.date,
-    img: p.img,
-    alt: p.alt,
-  }));
-
-  polaroidStack.addEventListener("click", (e) => {
-    const card = e.target.closest(".polaroid");
-    if (!card) return;
-    const idx = Number(card.dataset.index);
-    if (idx === frontPolaroidIndex) {
-      lightboxCtrl.openWith(polaroidLightboxItems, idx);
-    } else {
-      frontPolaroidIndex = idx;
-      updatePolaroidPositions();
-    }
-  });
-
-  shuffleBtn.addEventListener("click", () => cyclePolaroid(1));
-  inspectBtn.addEventListener("click", () => {
-    lightboxCtrl.openWith(polaroidLightboxItems, frontPolaroidIndex);
-  });
-
-  renderPolaroidStack();
-}
-
-/* ============ Search + Toggle-Key Filter + Recent Events Gallery ============ */
+/* ============ Events Tile Grid & Sort Bar ============ */
 function initGallery(lightboxCtrl) {
   const galleryGrid = document.getElementById("galleryGrid");
-  const searchInput = document.getElementById("search");
-  const searchClear = document.getElementById("searchClear");
   const chips = document.querySelectorAll(".chip");
   const sortTimeSelect = document.getElementById("sortTime");
-  const viewAllLink = document.getElementById("viewAllLink");
   const resultCount = document.getElementById("resultCount");
 
   if (!galleryGrid || !resultCount) return null;
@@ -431,15 +252,8 @@ function initGallery(lightboxCtrl) {
   });
 
   function renderGallery() {
-    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    if (searchClear) searchClear.hidden = q.length === 0;
-
     visibleAlbums = albums
-      .filter((a) => {
-        const matchCat = activeFilter === "all" || a.category === activeFilter;
-        const haystack = `${a.title} ${labelFor(a.category)} ${a.date.slice(0, 4)}`.toLowerCase();
-        return matchCat && haystack.includes(q);
-      })
+      .filter((a) => activeFilter === "all" || a.category === activeFilter)
       .sort((a, b) =>
         sortOrder === "oldest"
           ? a.date.localeCompare(b.date)
@@ -492,7 +306,6 @@ function initGallery(lightboxCtrl) {
   }
 
   function resetFilters() {
-    if (searchInput) searchInput.value = "";
     if (sortTimeSelect) {
       sortTimeSelect.value = "newest";
       sortOrder = "newest";
@@ -507,15 +320,6 @@ function initGallery(lightboxCtrl) {
     sortOrder = sortTimeSelect.value;
     renderGallery();
   });
-  searchInput?.addEventListener("input", renderGallery);
-  searchClear?.addEventListener("click", () => {
-    if (searchInput) {
-      searchInput.value = "";
-      renderGallery();
-      searchInput.focus();
-    }
-  });
-  viewAllLink?.addEventListener("click", resetFilters);
 
   galleryGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-index]");
@@ -750,7 +554,6 @@ function initReveal() {
 initNavbar();
 initAuth();
 const lightboxCtrl = createLightboxController();
-initHero(lightboxCtrl);
 initGallery(lightboxCtrl);
 initReveal();
 
