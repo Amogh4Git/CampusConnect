@@ -9,18 +9,256 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* ============ About Page — Vertical Scrollable Cards (Home Card Formatting) ============ */
+    .about-works {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding: 1.5rem clamp(0.75rem, 1.5vw, 1.5rem) 4rem;
+    }
+
+    .about-section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .about-block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-inline: 0.5rem;
+    }
+
+    .about-block-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--cards-fg);
+      margin: 0;
+      text-align: right;
+      text-shadow: none;
+    }
+
+    /* Section 1: What is Campus Connect (Home Card Aesthetic) */
+    .about-intro-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: var(--card-radius);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, #111111 0%, #080808 60%, #050505 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .about-intro-card:hover {
+      transform: scale(1.01);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .about-intro-card__body {
+      position: relative;
+      z-index: 1;
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .about-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .about-intro-card__heading {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--cards-fg);
+      margin: 0;
+    }
+
+    .about-intro-card__desc {
+      max-width: 72ch;
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .about-intro-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .about-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .about-meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .about-meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cards-fg);
+    }
+
+    /* Section 2: Who Are We — Vertical Team Cards (Home Card Formatting) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: var(--card-gap);
+      align-items: stretch;
+    }
+
+    .member-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--card-radius);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+        linear-gradient(180deg, #111111 0%, #080808 60%, #050505 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 1.85rem 1.55rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .team-grid:hover .member-card:not(:hover) {
+      transform: scale(0.975);
+    }
+
+    .team-grid .member-card:hover {
+      transform: scale(1.025);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .member-card__top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .member-name {
+      font-family: var(--font-head);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cards-fg);
+      margin: 0;
+    }
+
+    .member-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .member-detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .member-detail-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted-text);
+    }
+
+    .member-detail-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      word-break: break-word;
+    }
+
+    .member-detail-link {
+      color: #ffffff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.32);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .member-detail-link:hover {
+      text-decoration-color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .about-works {
+        gap: 2rem;
+        padding-top: 1.75rem;
+        padding-bottom: 3rem;
+      }
+
+      .about-intro-card,
+      .member-card {
+        border-radius: 1.5rem;
+      }
+
+      .about-intro-card {
+        min-height: 360px;
+      }
+
+      .member-card {
+        min-height: 360px;
+        padding: 1.4rem 1.25rem;
+      }
+
+      .team-grid:hover .member-card:not(:hover),
+      .team-grid .member-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .about-intro-card,
+      .member-card {
+        transition-duration: 1ms;
+      }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="navbar">
     <nav class="container nav-inner" aria-label="Main navigation">
-      <a href="./index.html" class="logo">
-        <span class="logo-mark" aria-hidden="true">CC</span>
-        <span class="logo-text">
-          <span class="logo-title">Campus Connect</span>
-          <span class="logo-sub">ARCHIVE // '26</span>
-        </span>
+      <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+        <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
       </a>
 
       <ul class="nav-links">
@@ -46,73 +284,339 @@
     </div>
   </header>
 
-  <div class="ticker-bar" aria-hidden="true">
-    <div class="ticker-track">
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-      <span><i class="led-dot"></i> CAMPUS CONNECT // DIGITAL PHOTO ARCHIVE '26</span>
-      <span>•</span>
-      <span>UTSAV '26 &amp; PRO-NITE ALBUMS LIVE</span>
-      <span>•</span>
-      <span>HACKNEX 24H CODING MARATHON SHOTS</span>
-      <span>•</span>
-      <span>INTER-COLLEGE ATHLETICS REEL</span>
-      <span>•</span>
-      <span>STUDENT SUBMISSIONS OPEN — POWERED BY NEXDEVS</span>
-      <span>•</span>
-    </div>
-  </div>
-
-  <a href="./upload.html" class="edge-tab" aria-label="Go to student photo upload page">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>UPLOAD</span>
-  </a>
-
   <main id="main">
-    <section class="section container placeholder-section">
-      <div class="about-card placeholder-card">
-        <div class="holo-strip" aria-hidden="true"></div>
-        <div class="about-inner">
-          <div class="placeholder-badges">
-            <span class="tech-pill"><span class="live-led" aria-hidden="true"></span>ROUTE // ABOUT US</span>
-            <span class="tilt-sticker">UNDER DEVELOPMENT</span>
-          </div>
-          <h1>About Campus Connect</h1>
-          <p>
-            This dedicated About Us page is under development. Team NexDevs will expand this page with project story, student contributor credits, and archive guidelines.
-          </p>
-          <div class="about-pills">
-            <span class="team-badge">
-              <span class="holo-dot" aria-hidden="true"></span>
-              Built by Team <b>NexDevs</b>
-            </span>
-          </div>
-          <div class="placeholder-actions">
-            <a href="./index.html" class="btn btn-volt">Back to Home</a>
-            <a href="./upload.html" class="btn btn-silver">Upload Photos</a>
-          </div>
+    <div class="about-works">
+      <!-- 1. What is Campus Connect -->
+      <section class="about-section-block" aria-labelledby="whatIsHeading">
+        <div class="about-block-head">
+          <h1 id="whatIsHeading" class="about-block-title">What is Campus Connect...</h1>
         </div>
-      </div>
-    </section>
+
+        <article class="about-intro-card">
+          <div class="about-intro-card__body">
+            <span class="about-card-kicker">DIGITAL PHOTO ARCHIVE // TEAM NEXDEVS</span>
+            <h2 class="about-intro-card__heading">Preserving Every Campus Memory...</h2>
+            <p class="about-intro-card__desc">
+              Campus Connect is IIIT Lucknow's unified digital photo library. Designed as a clean, searchable archive of student life, it brings together curated galleries from cultural fests, technical hackathons, inter-college sports meets, and campus milestones in one place for students to explore and contribute.
+            </p>
+            <div class="about-intro-meta">
+              <div class="about-meta-item">
+                <span class="about-meta-label">Archive Divisions</span>
+                <span class="about-meta-value">Cultural, Technical, Sports &amp; Events</span>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label">Purpose</span>
+                <span class="about-meta-value">Community-Curated Campus Memories</span>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label">Maintained By</span>
+                <span class="about-meta-value">Team NexDevs · Batch '26</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Who Are We -->
+      <section class="about-section-block" aria-labelledby="whoAreWeHeading">
+        <div class="about-block-head">
+          <h2 id="whoAreWeHeading" class="about-block-title">Who Are We...</h2>
+        </div>
+
+        <div class="team-grid">
+          <!-- Member 1 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Sagnik Goswami</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026047</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/sagnikgoswami39" target="_blank" rel="noopener noreferrer">@sagnikgoswami39</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026047@iiitl.ac.in">lcs2026047@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 2 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Atri Basu Neogi</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026055</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/Atri-bose" target="_blank" rel="noopener noreferrer">@Atri-bose</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026055@iiitl.ac.in">lcs2026055@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 3 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Suhas Bhargav Pendem</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026033</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/suhasbhargav751-pixel" target="_blank" rel="noopener noreferrer">@suhasbhargav751-pixel</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026033@iiitl.ac.in">lcs2026033@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 4 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Amogh Kapde</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026042</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/Amogh4Git" target="_blank" rel="noopener noreferrer">@Amogh4Git</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026042@iiitl.ac.in">lcs2026042@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 5 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Naman Kumar</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026012</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/nknamankumar10" target="_blank" rel="noopener noreferrer">@nknamankumar10</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026012@iiitl.ac.in">lcs2026012@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 6 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Sthitadhee Das</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026005</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/Sthitadhee_Das" target="_blank" rel="noopener noreferrer">@Sthitadhee_Das</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026005@iiitl.ac.in">lcs2026005@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 7 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Prisha Gangwar</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026003</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/Prisha-Gangwar" target="_blank" rel="noopener noreferrer">@Prisha-Gangwar</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026003@iiitl.ac.in">lcs2026003@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 8 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Prem Narwade</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026035</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026035@iiitl.ac.in">lcs2026035@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 9 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Muthamizh Shekhar</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026038</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/pro-coder62490" target="_blank" rel="noopener noreferrer">@pro-coder62490</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026038@iiitl.ac.in">lcs2026038@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Member 10 -->
+          <article class="member-card">
+            <div class="member-card__top">
+              <h3 class="member-name">Abhigyan Chaudhary</h3>
+            </div>
+            <dl class="member-details">
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Enrollment Number</dt>
+                <dd class="member-detail-value">lcs2026056</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">Branch</dt>
+                <dd class="member-detail-value">CS</dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">GitHub Handle</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="https://github.com/ABHIGYAN-CHAUDHARY" target="_blank" rel="noopener noreferrer">@ABHIGYAN-CHAUDHARY</a>
+                </dd>
+              </div>
+              <div class="member-detail-row">
+                <dt class="member-detail-label">College Email ID</dt>
+                <dd class="member-detail-value">
+                  <a class="member-detail-link" href="mailto:lcs2026056@iiitl.ac.in">lcs2026056@iiitl.ac.in</a>
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <a href="./index.html" class="logo">
-          <span class="logo-mark" aria-hidden="true">CC</span>
-          <span class="logo-text">
-            <span class="logo-title">Campus Connect</span>
-            <span class="logo-sub">BY TEAM NEXDEVS</span>
-          </span>
+        <a href="./index.html" class="logo" aria-label="Campus Connect Home">
+          <img src="./img/CampusConnect_logo.jpeg" alt="Campus Connect" class="logo-img">
         </a>
         <p class="footer-desc">The digital photo library of our college — crafted like a tactile campus scrapbook for modern student memories.</p>
         <div class="socials">
@@ -146,7 +650,6 @@
         <h4>Contact</h4>
         <ul>
           <li>Student Innovation Hub, Main Campus</li>
-          <li><a href="mailto:campusconnect@college.edu">campusconnect@college.edu</a></li>
           <li>NexDevs Archive Desk · Ext. 2026</li>
         </ul>
       </div>
