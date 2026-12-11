@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style3.css') }}">
   {% block extra_head %}{% endblock %}
 </head>
 <body>
@@ -66,7 +66,6 @@
             <a
               href="{{ url_for('auth.login') }}"
               class="btn btn-silver nav-login"
-              id="loginBtn"
               {% if request.endpoint in ('auth.login', 'auth.signup') %}aria-current="page"{% endif %}
             >Login</a>
           {% endif %}
@@ -155,8 +154,6 @@
   </footer>
 
   {% block extra_body %}{% endblock %}
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   {% block scripts %}{% endblock %}

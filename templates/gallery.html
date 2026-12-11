@@ -1,62 +1,75 @@
 {% extends "base.html" %}
 
-{% block title %}Events — Campus Connect by NexDevs{% endblock %}
-{% block description %}Browse all Campus Connect events in tile format, sorted by event type and time.{% endblock %}
-
-{% block pre_main %}
-  <a href="{{ url_for('posts.upload') }}" class="edge-tab" aria-label="Go to student photo upload page">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-    <span>UPLOAD</span>
-  </a>
-{% endblock %}
+{% block title %}Gallery — Campus Connect by NexDevs{% endblock %}
+{% block description %}Browse all uploaded Campus Connect memories.{% endblock %}
 
 {% block content %}
-  <section class="section container events-page" aria-labelledby="eventsHeading">
+  <section class="section container events-page" aria-labelledby="galleryHeading">
     <div class="section-head">
       <div>
-        <span class="eyebrow">ARCHIVE // ALL DIVISIONS</span>
-        <h1 id="eventsHeading" class="events-heading">Events</h1>
+        <span class="eyebrow">ARCHIVE // UPLOADED MEMORIES</span>
+        <h1 id="galleryHeading" class="events-heading">Gallery</h1>
       </div>
       <div class="gallery-head-actions">
-        <span class="result-count" id="resultCount" aria-live="polite"></span>
+        <span class="result-count" aria-live="polite">
+          Showing {{ posts|length }} uploaded {{ "memory" if posts|length == 1 else "memories" }}
+        </span>
+        <a href="{{ url_for('posts.upload') }}" class="btn btn-volt">Upload Memory</a>
       </div>
     </div>
 
-    <!-- Sort Bar: Event Type & Time -->
-    <div class="toolbar events-sort-bar" aria-label="Sort events">
-      <div class="sort-group">
-        <span class="sort-label">Event Type</span>
-        <div class="chips" role="group" aria-label="Filter events by type">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="chip" type="button" data-filter="sports" aria-pressed="false">Sports</button>
-          <button class="chip" type="button" data-filter="technical" aria-pressed="false">Tech</button>
-          <button class="chip" type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
+    <div class="gallery-grid" id="uploadedGalleryGrid" aria-live="polite">
+      {% if posts %}
+        {% for post in posts %}
+          {% set author_label = "Anonymous" if post.anonymous else post.uploader.username %}
+          <article class="album">
+            <button
+              type="button"
+              class="album-thumb-btn"
+              data-index="{{ loop.index0 }}"
+              data-lb-src="{{ url_for('static', filename='uploads/' ~ post.file_name) }}"
+              data-lb-caption="{{ post.caption or 'Untitled Memory' }}"
+              data-lb-tag="{{ author_label }}"
+              aria-label="Open {{ post.caption or 'Campus Memory' }} in photo viewer"
+            >
+              <img
+                src="{{ url_for('static', filename='uploads/' ~ post.file_name) }}"
+                alt="{{ post.caption or 'Campus Memory' }}"
+                loading="lazy"
+              >
+              <span class="album-open-pill" aria-hidden="true">INSPECT &nearr;</span>
+            </button>
+            <div class="album-body">
+              <div class="album-meta">
+                <span class="tag">{{ author_label }}</span>
+                <span>{{ "Verified" if post.verified else "Pending Review" }}</span>
+              </div>
+              <h3>{{ post.caption or "Untitled Memory" }}</h3>
+              <div class="album-foot">
+                <span>By {{ author_label }}</span>
+                <span>Post #CC-{{ "%02d"|format(post.id) }}</span>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <div class="empty">
+          <p>No memories have been uploaded yet. Be the first to share one!</p>
+          <a href="{{ url_for('posts.upload') }}" class="btn btn-volt">Upload Your First Memory</a>
         </div>
-      </div>
-
-      <div class="sort-group sort-time-group">
-        <label class="sort-label" for="sortTime">Sort by Time</label>
-        <select id="sortTime" class="sort-select">
-          <option value="newest">Newest First</option>
-          <option value="oldest">Oldest First</option>
-        </select>
-      </div>
+      {% endif %}
     </div>
-
-    <!-- Events Tile Grid -->
-    <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
   </section>
 {% endblock %}
 
 {% block extra_body %}
-  <!-- Lightbox Photo Viewer -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbCaption">
     <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
     <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&larr;</button>
     <figure class="lb-frame">
       <div class="lb-topbar">
         <span class="lb-tag" id="lbTag">ARCHIVE</span>
-        <span class="lb-counter" id="lbCounter">01 / 07</span>
+        <span class="lb-counter" id="lbCounter">01 / 01</span>
       </div>
       <img id="lbImg" src="" alt="">
       <figcaption id="lbCaption"></figcaption>

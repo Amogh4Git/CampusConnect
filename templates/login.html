@@ -12,7 +12,7 @@
 
 {% block content %}
   <section class="section container placeholder-section">
-    <div class="auth-card login-page-card" id="loginPageCard">
+    <div class="auth-card login-page-card">
       <div class="holo-strip" aria-hidden="true"></div>
       <div class="auth-card-body">
         <div class="login-page-head">
@@ -22,15 +22,15 @@
         </div>
 
         {% if session.get('user_id') %}
-          <div class="login-signed-in" id="loginSignedIn">
+          <div class="login-signed-in">
             <p class="login-status-text">Currently signed in as <strong>{{ session.get('username', 'Student') }}</strong>.</p>
             <div class="auth-actions">
               <a href="{{ url_for('main.index') }}" class="btn btn-volt">Back to Home</a>
-              <a href="{{ url_for('auth.logout') }}" class="btn btn-silver" id="loginPageLogout">Log out</a>
+              <a href="{{ url_for('auth.logout') }}" class="btn btn-silver">Log out</a>
             </div>
           </div>
         {% else %}
-          <form class="auth-form" id="loginPageForm" method="POST" action="{{ url_for('auth.login') }}">
+          <form class="auth-form" method="POST" action="{{ url_for('auth.login') }}">
             <div class="field">
               <label for="email">IIITL Email <span class="req" aria-hidden="true">*</span></label>
               <input
